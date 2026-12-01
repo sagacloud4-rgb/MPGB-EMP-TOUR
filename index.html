@@ -1,0 +1,2447 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MPGB TA Bill & प्रवास पंजी</title>
+
+  <style>
+    /* ==================== 1. CSS VARIABLES & RESET ==================== */
+    :root {
+      --primary: #1e40af;
+      --primary-dark: #1e3a8a;
+      --primary-darker: #172554;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #f59e0b;
+      --accent-bg: #fef3c7;
+      --accent-text: #92400e;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.14);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Nirmala UI", "Mangal", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      padding-bottom: 84px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* ==================== 2. TOAST & MODAL ==================== */
+    #toast-container {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 320px;
+      width: calc(100% - 32px);
+      pointer-events: none;
+    }
+
+    .toast {
+      padding: 12px 16px;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      pointer-events: auto;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .toast-success { background: var(--success); }
+    .toast-error { background: var(--danger); }
+    .toast-info { background: #1e293b; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      max-width: 380px;
+      width: 100%;
+      padding: 22px;
+      border: 1px solid var(--border);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .modal-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--danger-bg);
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .modal-msg {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* ==================== 3. LOADING SCREEN ==================== */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid var(--primary-light);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ==================== 4. LOGIN SCREEN ==================== */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--primary-darker), var(--primary-dark), #312e81);
+    }
+
+    .login-card {
+      background: var(--surface);
+      border-radius: 22px;
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 410px;
+      overflow: hidden;
+    }
+
+    .login-banner {
+      background: var(--primary-dark);
+      color: #ffffff;
+      text-align: center;
+      padding: 28px 20px 24px;
+    }
+
+    .login-logo {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fcd34d;
+    }
+
+    .login-banner h1 {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .login-banner p {
+      font-size: 12.5px;
+      color: #bfdbfe;
+      margin-top: 4px;
+    }
+
+    .login-body {
+      padding: 24px;
+    }
+
+    .error-banner {
+      background: var(--danger-bg);
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* ==================== 5. HEADER & NAVIGATION ==================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--primary-dark);
+      color: #ffffff;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fcd34d;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #bfdbfe;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.28);
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .nav-btn-desktop {
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #dbeafe;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-btn-desktop:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-btn-desktop.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .sync-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #a7f3d0;
+    }
+    .sync-badge.syncing {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: rgba(251, 191, 36, 0.4);
+      color: #fde68a;
+    }
+    .sync-badge.error {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: rgba(248, 113, 113, 0.4);
+      color: #fecaca;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+    }
+    .sync-badge.syncing .sync-dot { background: #fbbf24; }
+    .sync-badge.error .sync-dot { background: #f87171; }
+
+    .sync-label {
+      display: none;
+    }
+
+    .logout-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+    .logout-btn:hover { background: rgba(220, 38, 38, 0.85); }
+
+    /* Mobile Bottom Navigation */
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 64px;
+    }
+
+    .nav-btn-mobile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: #94a3b8;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
+    .nav-btn-mobile.active {
+      color: var(--primary);
+    }
+
+    /* ==================== 6. LAYOUT, CARDS & FORMS ==================== */
+    .main-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 12px;
+    }
+
+    .narrow-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      padding: 14px 18px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .card-body {
+      padding: 16px 18px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    .form-input:focus, .form-select:focus {
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.14);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .grid-time {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .time-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .time-box-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-block { width: 100%; padding: 13px 16px; }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(30, 64, 175, 0.25); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-soft { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border); }
+    .btn-soft:hover { background: #dbeafe; }
+    .btn-sm { padding: 7px 12px; font-size: 12px; }
+
+    /* Village Searchable Dropdown */
+    .village-wrap {
+      position: relative;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .village-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .village-opt {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .village-opt:hover { background: var(--primary-light); color: var(--primary-dark); }
+
+    .badge-saved {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: var(--accent-text);
+    }
+
+    .save-village-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    /* Quick Purpose Chips */
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .purpose-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .purpose-chip:hover { background: #dbeafe; }
+
+    /* Live Calculation Card */
+    .calc-card {
+      background: linear-gradient(135deg, #0f172a, var(--primary-darker));
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+    }
+
+    .calc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .calc-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #bfdbfe;
+    }
+
+    .calc-dur-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fcd34d;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .calc-cell {
+      background: rgba(255, 255, 255, 0.09);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .calc-cell-lbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      color: #bfdbfe;
+    }
+
+    .calc-cell-val {
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .calc-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 10px;
+    }
+
+    .calc-hint {
+      font-size: 11px;
+      color: #93c5fd;
+    }
+
+    .calc-grand {
+      font-size: 20px;
+      font-weight: 800;
+      color: #6ee7b7;
+    }
+
+    /* ==================== 7. MONTHLY SUMMARY & LIST ==================== */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .filter-selects {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-selects select {
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 13.5px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-card.kpi-total {
+      grid-column: span 2;
+      background: linear-gradient(135deg, var(--primary), var(--primary-darker));
+      color: #ffffff;
+      border: none;
+    }
+
+    .kpi-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .kpi-total .kpi-lbl { color: #bfdbfe; }
+
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+    .kpi-val.blue { color: var(--primary); }
+    .kpi-val.amber { color: #d97706; }
+
+    .tour-item {
+      padding: 14px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tour-item:last-child { border-bottom: none; }
+    .tour-item:hover { background: #f8fafc; }
+
+    .tour-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tour-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tour-date {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .tour-village {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tour-da-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: var(--accent-text);
+    }
+
+    .tour-purpose {
+      font-size: 12.5px;
+      color: #475569;
+    }
+
+    .tour-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .tour-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px dashed #e2e8f0;
+    }
+
+    .tour-amount {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: #475569;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn.edit:hover { background: var(--primary-light); color: var(--primary); }
+    .icon-btn.del:hover { background: var(--danger-bg); color: var(--danger); }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+    .empty-state p { margin: 8px 0 16px; font-size: 13px; }
+
+    /* Custom Villages Chips */
+    .cv-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .cv-chip button {
+      color: #94a3b8;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .cv-chip button:hover { color: var(--danger); }
+
+    /* ==================== 8. OFFICIAL 2-PAGE PRINT SHEET ==================== */
+    #print-area-wrapper {
+      overflow-x: auto;
+      padding-bottom: 16px;
+    }
+
+    .official-sheet {
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      min-width: 960px;
+      margin: 0 auto;
+    }
+
+    .sheet-title {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .sheet-emp-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid #000000;
+      padding: 6px 10px;
+      background: #f8fafc;
+      margin-bottom: 8px;
+    }
+
+    .official-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .official-table th,
+    .official-table td {
+      border: 1px solid #000000;
+      padding: 4px 5px;
+      vertical-align: middle;
+    }
+
+    .official-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .t-center { text-align: center; }
+    .t-right { text-align: right; }
+    .t-bold { font-weight: 700; }
+    .nowrap { white-space: nowrap; }
+
+    .declarations {
+      margin-top: 10px;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .sig-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 18px;
+      font-size: 11.5px;
+      line-height: 1.9;
+    }
+
+    .sig-applicant-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-end;
+      padding-bottom: 6px;
+    }
+
+    .sig-line {
+      width: 175px;
+      border-top: 1px solid #000000;
+      padding-top: 4px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .page-2-section {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 2px dashed #cbd5e1;
+    }
+
+    .sig-flex-2 {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 64px;
+      padding: 0 20px;
+      font-size: 12px;
+    }
+
+    /* ==================== 9. RESPONSIVE BREAKPOINTS ==================== */
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+      .sync-label { display: inline; }
+      .tour-item {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .tour-footer {
+        border-top: none;
+        padding-top: 0;
+        gap: 14px;
+      }
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+      .kpi-card.kpi-total { grid-column: span 1; }
+    }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 24px; }
+      .desktop-nav { display: flex; }
+      .mobile-nav { display: none; }
+      .kpi-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    /* ==================== 10. STRICT A4 LANDSCAPE PRINT STYLES ==================== */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .main-container {
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #print-area-wrapper {
+        overflow: visible !important;
+        padding: 0 !important;
+      }
+      .official-sheet {
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        min-width: 0 !important;
+        width: 100% !important;
+      }
+      .page-2-section {
+        page-break-before: always !important;
+        break-before: page !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        border-top: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toast-container" class="no-print"></div>
+
+  <!-- ==================== CUSTOM CONFIRM MODAL ==================== -->
+  <div id="confirm-modal" class="no-print modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        </div>
+        <h3 id="confirm-title" class="modal-title">Confirm</h3>
+      </div>
+      <p id="confirm-message" class="modal-msg">Are you sure?</p>
+      <div class="modal-actions">
+        <button id="confirm-cancel-btn" class="btn btn-secondary btn-sm">Cancel</button>
+        <button id="confirm-ok-btn" class="btn btn-danger btn-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LOADING SCREEN ==================== -->
+  <div id="loading-screen" class="no-print">
+    <div class="spinner"></div>
+    <p style="font-size: 14px; font-weight: 600; color: #475569;">Connecting to MPGB Cloud...</p>
+  </div>
+
+  <!-- ==================== EMPLOYEE ID LOGIN SCREEN ==================== -->
+  <div id="login-screen" class="no-print hidden">
+    <div class="login-card">
+      <div class="login-banner">
+        <div class="login-logo">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+        </div>
+        <h1>मध्य प्रदेश ग्रामीण बैंक</h1>
+        <p>TA Bill & प्रवास पंजी — Employee Portal</p>
+      </div>
+
+      <div class="login-body">
+        <div id="login-error-box" class="error-banner hidden">
+          <span id="login-error-text">Invalid Employee ID or Password.</span>
+        </div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="login-empid">EMPLOYEE ID</label>
+            <input id="login-empid" class="form-input" type="text" required autocomplete="username" placeholder="e.g., SG6188" style="text-transform: uppercase;" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">PASSWORD</label>
+            <input id="login-password" class="form-input" type="password" required autocomplete="current-password" placeholder="Enter your password" />
+          </div>
+
+          <button id="login-btn" type="submit" class="btn btn-primary btn-block" style="margin-top: 8px;">
+            <span>Sign In</span>
+          </button>
+        </form>
+
+        <p style="font-size: 11.5px; color: #94a3b8; text-align: center; margin-top: 18px;">
+          Authorized MPGB Staff Only. Contact Branch Admin for new account creation or password reset.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APPLICATION SHELL ==================== -->
+  <div id="app-shell" class="hidden">
+
+    <!-- TOP HEADER -->
+    <header class="app-header no-print">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">मध्य प्रदेश ग्रामीण बैंक</div>
+            <div id="header-emp-info" class="brand-sub">सागर गौर (SG6188) • देवरी</div>
+          </div>
+        </div>
+
+        <!-- Desktop Tabs -->
+        <nav class="desktop-nav">
+          <button data-tab="add" class="nav-btn-desktop">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+            <span>Add Entry</span>
+          </button>
+          <button data-tab="list" class="nav-btn-desktop">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+            <span>Monthly List</span>
+          </button>
+          <button data-tab="print" class="nav-btn-desktop">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+            <span>Print Bill (PDF)</span>
+          </button>
+          <button data-tab="profile" class="nav-btn-desktop">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profile</span>
+          </button>
+        </nav>
+
+        <!-- Sync Status & Logout -->
+        <div class="header-actions">
+          <div id="sync-badge" class="sync-badge">
+            <span class="sync-dot"></span>
+            <span id="sync-text" class="sync-label">Cloud Synced</span>
+          </div>
+          <button id="header-logout-btn" class="logout-btn" title="Logout">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+
+      <!-- ==================== TAB 1: ADD / EDIT DAILY ENTRY ==================== -->
+      <section id="tab-add" class="no-print narrow-wrap">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 id="form-title" class="card-title">Add Daily Tour Entry</h2>
+              <p class="card-sub">Auto-calculates Duration, DA & Fare in real-time</p>
+            </div>
+            <button id="cancel-edit-btn" type="button" class="btn btn-secondary btn-sm hidden">Cancel Edit</button>
+          </div>
+
+          <div class="card-body">
+            <form id="tour-form">
+              <input type="hidden" id="edit-tour-id" value="" />
+
+              <div class="grid-2 form-group">
+                <div>
+                  <label class="form-label" for="inp-date">Date (दिनांक) *</label>
+                  <input id="inp-date" class="form-input" type="date" required />
+                </div>
+                <div>
+                  <label class="form-label" for="inp-dep-place">Departure Place (प्रस्थान स्थान) *</label>
+                  <input id="inp-dep-place" class="form-input" type="text" required placeholder="देवरी" />
+                </div>
+              </div>
+
+              <!-- Searchable Village Selector -->
+              <div class="form-group village-wrap">
+                <div class="label-row">
+                  <label class="form-label" style="margin-bottom:0;" for="inp-village">Destination Village (गंतव्य स्थान) *</label>
+                  <button type="button" id="save-village-btn" class="save-village-pill hidden">+ Save Village</button>
+                </div>
+                <div style="position:relative;">
+                  <input id="inp-village" class="form-input" type="text" required autocomplete="off"
+                    placeholder="Search or type village (e.g. इटुआ, नयाखेड़ा)..." style="padding-right: 38px;" />
+                  <button type="button" id="clear-village-btn" class="clear-btn hidden">&times;</button>
+                </div>
+                <div id="village-dropdown" class="village-dropdown hidden"></div>
+              </div>
+
+              <!-- 4 Journey Timings -->
+              <div class="time-box">
+                <div class="time-box-title">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>Journey Timings (यात्रा का समय)</span>
+                </div>
+                <div class="grid-time">
+                  <div>
+                    <label class="form-label" for="inp-t-dep">1. HQ Departure *</label>
+                    <input id="inp-t-dep" class="form-input" type="time" required />
+                  </div>
+                  <div>
+                    <label class="form-label" for="inp-t-vil-arr">2. Village Arrival *</label>
+                    <input id="inp-t-vil-arr" class="form-input" type="time" required />
+                  </div>
+                  <div>
+                    <label class="form-label" for="inp-t-vil-dep">3. Village Departure *</label>
+                    <input id="inp-t-vil-dep" class="form-input" type="time" required />
+                  </div>
+                  <div>
+                    <label class="form-label" for="inp-t-ret-arr">4. HQ Return *</label>
+                    <input id="inp-t-ret-arr" class="form-input" type="time" required />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mode & Distances -->
+              <div class="grid-3 form-group">
+                <div>
+                  <label class="form-label" for="inp-mode">Mode (साधन)</label>
+                  <select id="inp-mode" class="form-select">
+                    <option value="BIKE">BIKE</option>
+                    <option value="CAR">CAR</option>
+                    <option value="BUS">BUS</option>
+                    <option value="AUTO">AUTO</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label" for="inp-km-going">Going KM (जाना) *</label>
+                  <input id="inp-km-going" class="form-input" type="number" step="0.1" min="0" required placeholder="15" />
+                </div>
+                <div>
+                  <label class="form-label" for="inp-km-return">Return KM (आना) *</label>
+                  <input id="inp-km-return" class="form-input" type="number" step="0.1" min="0" required placeholder="15" />
+                </div>
+              </div>
+
+              <!-- Purpose of Visit -->
+              <div class="form-group">
+                <label class="form-label" for="inp-purpose">Purpose of Visit (यात्रा का उद्देश्य) *</label>
+                <div class="chips-wrap">
+                  <button type="button" class="purpose-chip">SHG स्थल निरिक्षण का कार्य किया गया</button>
+                  <button type="button" class="purpose-chip">2 SHG स्थल निरिक्षण का कार्य किया गया</button>
+                  <button type="button" class="purpose-chip">आकस्मिक एवं शाख निरिक्षण</button>
+                  <button type="button" class="purpose-chip">NPA वसूली एवं संपर्क</button>
+                  <button type="button" class="purpose-chip">KCC / ऋण स्थल निरीक्षण</button>
+                </div>
+                <input id="inp-purpose" class="form-input" type="text" required placeholder="यात्रा का उद्देश्य लिखें..." />
+              </div>
+
+              <!-- Live Calculation Card -->
+              <div class="calc-card">
+                <div class="calc-top">
+                  <span class="calc-label">Live Calculation</span>
+                  <span id="calc-duration-badge" class="calc-dur-badge">0.0 hrs</span>
+                </div>
+                <div class="calc-grid">
+                  <div class="calc-cell">
+                    <div class="calc-cell-lbl">Going Fare</div>
+                    <div id="calc-fare-going" class="calc-cell-val">₹0</div>
+                  </div>
+                  <div class="calc-cell">
+                    <div class="calc-cell-lbl">Return Fare</div>
+                    <div id="calc-fare-return" class="calc-cell-val">₹0</div>
+                  </div>
+                  <div class="calc-cell">
+                    <div class="calc-cell-lbl">DA (भत्ता)</div>
+                    <div id="calc-da" class="calc-cell-val" style="color:#fcd34d;">₹0</div>
+                  </div>
+                </div>
+                <div class="calc-bottom">
+                  <span id="calc-da-rule-hint" class="calc-hint">≤4h: ₹0 | &gt;4h: ₹900 | &gt;8h: ₹1800</span>
+                  <div>
+                    <span style="font-size:11.5px; color:#bfdbfe; margin-right:6px;">Day Total:</span>
+                    <span id="calc-total" class="calc-grand">₹0</span>
+                  </div>
+                </div>
+              </div>
+
+              <button id="save-tour-btn" type="submit" class="btn btn-primary btn-block">
+                <span id="save-tour-btn-text">Save Entry to Cloud</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: MONTHLY LIST ==================== -->
+      <section id="tab-list" class="no-print hidden">
+        <div class="filter-bar">
+          <div class="filter-selects">
+            <select id="filter-month"></select>
+            <select id="filter-year"></select>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button onclick="switchTab('add')" class="btn btn-primary btn-sm">+ Add Entry</button>
+            <button onclick="switchTab('print')" class="btn btn-secondary btn-sm">Print PDF</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-lbl">Total Tours</div>
+            <div id="kpi-tours" class="kpi-val">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Total KM</div>
+            <div id="kpi-km" class="kpi-val">0 km</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Total Fare</div>
+            <div id="kpi-fare" class="kpi-val blue">₹0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Total DA</div>
+            <div id="kpi-da" class="kpi-val amber">₹0</div>
+          </div>
+          <div class="kpi-card kpi-total">
+            <div class="kpi-lbl">Grand Total</div>
+            <div id="kpi-total" class="kpi-val">₹0</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Monthly Tour Entries</h2>
+            <span id="entries-count-badge" style="font-size:12px; font-weight:700; color:#475569; background:#e2e8f0; padding:3px 10px; border-radius:999px;">0 entries</span>
+          </div>
+          <div id="tour-list-container"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: PRINT BILL (PDF) ==================== -->
+      <section id="tab-print" class="hidden">
+        <div class="filter-bar no-print">
+          <div>
+            <h2 class="card-title">Official 2-Page TA Bill Preview</h2>
+            <p class="card-sub">Page 1: यात्रा व्यय पत्रक • Page 2: प्रवास पंजी (A4 Landscape)</p>
+          </div>
+          <div class="filter-selects">
+            <select id="print-month-sync"></select>
+            <select id="print-year-sync"></select>
+            <button onclick="window.print()" class="btn btn-primary btn-sm">Print / Save as PDF</button>
+          </div>
+        </div>
+
+        <div id="print-area-wrapper">
+          <div id="print-document" class="official-sheet"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: PROFILE & BACKUP ==================== -->
+      <section id="tab-profile" class="no-print narrow-wrap hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Employee Profile Settings</h2>
+              <p class="card-sub">Synced privately to your Cloud account</p>
+            </div>
+            <span id="prof-uid-badge" style="font-size:11.5px; font-weight:700; background:var(--primary-light); color:var(--primary); padding:4px 10px; border-radius:999px;">SG6188</span>
+          </div>
+
+          <div class="card-body">
+            <form id="profile-form">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="prof-name">Employee Name (नाम)</label>
+                  <input id="prof-name" class="form-input" type="text" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-code">Employee Code (कूट सं.)</label>
+                  <input id="prof-code" class="form-input" type="text" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-desig">Designation (पद नाम)</label>
+                  <input id="prof-desig" class="form-input" type="text" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-branch">Branch (शाखा)</label>
+                  <input id="prof-branch" class="form-input" type="text" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-hq">Headquarters (मुख्यालय)</label>
+                  <input id="prof-hq" class="form-input" type="text" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-account">Account Number (खाता क्र.)</label>
+                  <input id="prof-account" class="form-input" type="text" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-full-da">Full DA (&gt;8 hrs) ₹</label>
+                  <input id="prof-full-da" class="form-input" type="number" step="1" min="0" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-half-da">Half DA (&gt;4 hrs) ₹</label>
+                  <input id="prof-half-da" class="form-input" type="number" step="1" min="0" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="prof-fare-rate">Fare Rate per KM (₹/km)</label>
+                <input id="prof-fare-rate" class="form-input" type="number" step="0.1" min="0" required />
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Save Profile to Cloud</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Custom Saved Villages -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">My Custom Saved Villages</h3>
+          </div>
+          <div class="card-body">
+            <div style="display:flex; gap:8px; margin-bottom:12px;">
+              <input id="new-custom-village-inp" class="form-input" type="text" placeholder="Type new village name..." />
+              <button id="add-custom-village-btn" type="button" class="btn btn-primary btn-sm">Add</button>
+            </div>
+            <div id="custom-villages-list" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+          </div>
+        </div>
+
+        <!-- JSON Backup & Restore -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">JSON Backup & Restore</h3>
+          </div>
+          <div class="card-body">
+            <div class="grid-2">
+              <button id="export-json-btn" type="button" class="btn btn-secondary">Export JSON Backup</button>
+              <label class="btn btn-soft" style="cursor:pointer;">
+                <span>Import JSON Backup</span>
+                <input id="import-json-input" type="file" accept=".json" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="mobile-nav no-print">
+      <button data-tab="add" class="nav-btn-mobile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+        <span>Add Entry</span>
+      </button>
+      <button data-tab="list" class="nav-btn-mobile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+        <span>Monthly</span>
+      </button>
+      <button data-tab="print" class="nav-btn-mobile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+        <span>Print PDF</span>
+      </button>
+      <button data-tab="profile" class="nav-btn-mobile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== FIREBASE v10.12.2 MODULAR SDK & LOGIC ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      collection
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ==================== 1. FIREBASE CONFIG ====================
+    const firebaseConfig = {
+      apiKey: "AIzaSyBoSBH61EF3d6LnLz7Aw3vVF8bcSUT6OV4",
+      authDomain: "mpgb-ta-bill.firebaseapp.com",
+      projectId: "mpgb-ta-bill",
+      storageBucket: "mpgb-ta-bill.firebasestorage.app",
+      messagingSenderId: "855311767024",
+      appId: "1:855311767024:web:686ba9869e8b44fce87935"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // ==================== 2. CONSTANTS & PRELOADED VILLAGES ====================
+    const HINDI_MONTHS = [
+      "जनवरी", "फरवरी", "मार्च", "अप्रैल", "मई", "जून",
+      "जुलाई", "अगस्त", "सितम्बर", "अक्टूबर", "नवम्बर", "दिसम्बर"
+    ];
+    const ENG_MONTHS = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+
+    const PRELOADED_VILLAGES = [
+      "देवरी", "इटुआ", "नयाखेड़ा", "उदयपूरा", "बरेली", "तेंदूखेड़ा", "भोपाल", "गाडरवारा",
+      "बरखंडा", "भौंरा", "डुंगरिया", "गोरखपुर", "हाथीडोल", "खमरिया", "खेरुआ",
+      "कोड़ा देवरी", "कोड़ा जमुनिया", "मुरपार", "पड़रई", "पतई", "पिपलिया", "पिपरपानी",
+      "रामपुरा", "रिछावर", "सदरई", "समनापुर", "सारंगपुर", "सिमरिया", "थाला", "टिमरावन", "ऊंचाखेड़ा",
+      "Alanpur", "Aliwada", "Anghori", "Badgawan", "Badgawan Kala", "Badgawan Khurd",
+      "Balharpur", "Bamhori", "Bamhori Roda", "Bandha Piparpani Sainkheda", "Bandhi Bhounra",
+      "Barkhedi", "Berkhedi", "Bhadon Raisen", "Bikor", "Bilgawan", "Boodha", "Budhanwada",
+      "Chhoti Timrawan", "Chikhli", "Chilka", "Dighawan", "Dilhari Sahajpur", "Dongra",
+      "Dugariya Jaithari", "Dungariya Jageer", "Gehlawan", "Ghana Road", "Ghuarpur",
+      "Heerapur Tendukheda", "Imaliya Barkhanda", "Indore", "Itarsi", "Jamuniya Khurd",
+      "Junapani", "Kaniwada", "Kareli Midhli", "Karhaiya", "Karhaiya Kala", "Katak", "Kekda",
+      "Khaparkheda", "Kheda Pipaliya Richhawar", "Kheri Mugli", "Khirenti", "Khiriya Lodhipura",
+      "Khursuru", "Kudari", "Kukra", "Kumhadi", "Mandideep", "Marravan", "Mehgawan",
+      "Mohad Paplai", "Mothagaon", "Noorjahaganj", "Padrai Kala", "Padrai Khurd", "Panjra",
+      "Pipaliya Khurd", "Piparia Kala", "Rabra", "Rajbada", "Ramkhiriya", "Sahajpuri",
+      "Samnapur Barkhanda", "Sarra Jaithhari", "Semra Tola Sadarai", "Silari Kalan",
+      "Tendukheda Sagoni", "Tola Sarangpur"
+    ];
+
+    // ==================== 3. STATE ====================
+    let currentUser = null;
+    let profile = {
+      name: "सागर गौर",
+      empCode: "SG6188",
+      designation: "अधिकारी संवर्ग 1",
+      fullDaRate: 1800,
+      halfDaRate: 900,
+      fareRate: 4.5,
+      hq: "देवरी",
+      branch: "देवरी",
+      accountNo: "701711110000007",
+      customVillages: []
+    };
+    let tours = [];
+    let unsubProfile = null;
+    let unsubTours = null;
+    let returnKmManuallyEdited = false;
+
+    const now = new Date();
+    let selectedMonth = now.getMonth();
+    let selectedYear = now.getFullYear();
+
+    // ==================== 4. UI HELPERS ====================
+    function showToast(msg, type = "success") {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      el.className = `toast toast-${type}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(-8px)";
+        setTimeout(() => el.remove(), 260);
+      }, 3000);
+    }
+
+    function showConfirm(title, message) {
+      return new Promise((resolve) => {
+        const modal = document.getElementById("confirm-modal");
+        document.getElementById("confirm-title").textContent = title;
+        document.getElementById("confirm-message").textContent = message;
+        modal.classList.remove("hidden");
+
+        const okBtn = document.getElementById("confirm-ok-btn");
+        const cancelBtn = document.getElementById("confirm-cancel-btn");
+
+        const cleanup = (res) => {
+          modal.classList.add("hidden");
+          okBtn.replaceWith(okBtn.cloneNode(true));
+          cancelBtn.replaceWith(cancelBtn.cloneNode(true));
+          resolve(res);
+        };
+
+        document.getElementById("confirm-ok-btn").addEventListener("click", () => cleanup(true));
+        document.getElementById("confirm-cancel-btn").addEventListener("click", () => cleanup(false));
+      });
+    }
+
+    function setSyncStatus(state) {
+      const badge = document.getElementById("sync-badge");
+      const text = document.getElementById("sync-text");
+      badge.className = "sync-badge" + (state === "syncing" ? " syncing" : state === "error" ? " error" : "");
+      text.textContent = state === "syncing" ? "Syncing..." : state === "error" ? "Sync Error" : "Cloud Synced";
+    }
+
+    // ==================== 5. FORMAT & CALCULATION HELPERS ====================
+    function formatDateDDMMYYYY(iso) {
+      if (!iso) return "";
+      const [y, m, d] = iso.split("-");
+      return `${d}-${m}-${y}`;
+    }
+
+    function formatTime12h(t24) {
+      if (!t24) return "";
+      const [hStr, mStr] = t24.split(":");
+      let h = parseInt(hStr, 10);
+      const ampm = h >= 12 ? "PM" : "AM";
+      h = h % 12 || 12;
+      return `${h}:${mStr} ${ampm}`;
+    }
+
+    function getDurationHours(depTime, retArrTime) {
+      if (!depTime || !retArrTime) return 0;
+      const [dh, dm] = depTime.split(":").map(Number);
+      const [rh, rm] = retArrTime.split(":").map(Number);
+      let diffMins = (rh * 60 + rm) - (dh * 60 + dm);
+      if (diffMins < 0) diffMins += 24 * 60;
+      return diffMins / 60;
+    }
+
+    function computeTourMetrics(t) {
+      const durHours = getDurationHours(t.depTime, t.retArrTime);
+      const fullDa = parseFloat(profile.fullDaRate) || 1800;
+      const halfDa = parseFloat(profile.halfDaRate) || 900;
+      const rate = parseFloat(profile.fareRate) || 4.5;
+
+      let da = 0;
+      if (durHours > 8) da = fullDa;
+      else if (durHours > 4) da = halfDa;
+
+      const goingKm = parseFloat(t.goingKm) || 0;
+      const returnKm = parseFloat(t.returnKm) || 0;
+      const goingFare = Math.floor(goingKm * rate);
+      const returnFare = Math.floor(returnKm * rate);
+      const totalFare = goingFare + returnFare;
+      const grandTotal = totalFare + da;
+
+      return { durHours, da, goingFare, returnFare, totalFare, grandTotal };
+    }
+
+    // ==================== 6. AUTHENTICATION ====================
+    onAuthStateChanged(auth, (user) => {
+      document.getElementById("loading-screen").classList.add("hidden");
+      if (user) {
+        currentUser = user;
+        document.getElementById("login-screen").classList.add("hidden");
+        document.getElementById("app-shell").classList.remove("hidden");
+        startRealtimeListeners(user);
+      } else {
+        currentUser = null;
+        stopRealtimeListeners();
+        document.getElementById("app-shell").classList.add("hidden");
+        document.getElementById("login-screen").classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById("login-error-box");
+      const errText = document.getElementById("login-error-text");
+      const btn = document.getElementById("login-btn");
+
+      errBox.classList.add("hidden");
+      const rawId = document.getElementById("login-empid").value.trim().toLowerCase();
+      const password = document.getElementById("login-password").value;
+      if (!rawId) return;
+
+      const email = rawId.includes("@") ? rawId : `${rawId}@mpgb.in`;
+      btn.disabled = true;
+      btn.querySelector("span").textContent = "Signing in...";
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        document.getElementById("login-form").reset();
+        showToast("Signed in successfully!");
+      } catch (err) {
+        let msg = "Invalid Employee ID or Password.";
+        if (err.code === "auth/too-many-requests") msg = "Too many attempts. Try again later.";
+        else if (err.code === "auth/network-request-failed") msg = "Network error. Check internet connection.";
+        errText.textContent = msg;
+        errBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.querySelector("span").textContent = "Sign In";
+      }
+    });
+
+    document.getElementById("header-logout-btn").addEventListener("click", async () => {
+      const ok = await showConfirm("Logout", "Are you sure you want to logout? Your data remains safely synced in Cloud.");
+      if (ok) {
+        await signOut(auth);
+        showToast("Logged out", "info");
+      }
+    });
+
+    // ==================== 7. FIRESTORE REAL-TIME SYNC ====================
+    function stopRealtimeListeners() {
+      if (unsubProfile) { unsubProfile(); unsubProfile = null; }
+      if (unsubTours) { unsubTours(); unsubTours = null; }
+    }
+
+    function startRealtimeListeners(user) {
+      stopRealtimeListeners();
+      setSyncStatus("syncing");
+
+      const derivedEmpCode = (user.email || "SG6188").split("@")[0].toUpperCase();
+      const defaultProf = {
+        name: "सागर गौर",
+        empCode: derivedEmpCode,
+        designation: "अधिकारी संवर्ग 1",
+        fullDaRate: 1800,
+        halfDaRate: 900,
+        fareRate: 4.5,
+        hq: "देवरी",
+        branch: "देवरी",
+        accountNo: "701711110000007",
+        customVillages: []
+      };
+
+      const profRef = doc(db, "users", user.uid, "meta", "profile");
+      unsubProfile = onSnapshot(profRef, (snap) => {
+        if (snap.exists()) {
+          profile = { ...defaultProf, ...snap.data() };
+          if (!Array.isArray(profile.customVillages)) profile.customVillages = [];
+        } else {
+          profile = { ...defaultProf };
+          setDoc(profRef, profile).catch(console.error);
+        }
+        applyProfileToUI();
+        renderMonthlyList();
+        renderPrintDocument();
+        updateLiveCalc();
+        setSyncStatus("synced");
+      }, (err) => {
+        console.error("Profile sync error:", err);
+        setSyncStatus("error");
+      });
+
+      const toursRef = collection(db, "users", user.uid, "tours");
+      unsubTours = onSnapshot(toursRef, (snap) => {
+        tours = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        tours.sort((a, b) => {
+          const da = `${a.date || ""}T${a.depTime || "00:00"}`;
+          const dbStr = `${b.date || ""}T${b.depTime || "00:00"}`;
+          return da.localeCompare(dbStr);
+        });
+        renderMonthlyList();
+        renderPrintDocument();
+        setSyncStatus("synced");
+      }, (err) => {
+        console.error("Tours sync error:", err);
+        setSyncStatus("error");
+      });
+    }
+
+    // ==================== 8. NAVIGATION & MONTH FILTERS ====================
+    window.switchTab = function(tabName) {
+      ["add", "list", "print", "profile"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
+      });
+
+      document.querySelectorAll("[data-tab]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+
+      if (tabName === "print") renderPrintDocument();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    function initMonthYearSelectors() {
+      const mOptions = HINDI_MONTHS.map((hm, i) => `<option value="${i}">${hm} (${ENG_MONTHS[i]})</option>`).join("");
+      const yOptions = [2024, 2025, 2026, 2027, 2028, 2029, 2030].map(y => `<option value="${y}">${y}</option>`).join("");
+
+      const m1 = document.getElementById("filter-month");
+      const y1 = document.getElementById("filter-year");
+      const m2 = document.getElementById("print-month-sync");
+      const y2 = document.getElementById("print-year-sync");
+
+      m1.innerHTML = mOptions; m2.innerHTML = mOptions;
+      y1.innerHTML = yOptions; y2.innerHTML = yOptions;
+
+      const syncSelectors = (m, y) => {
+        selectedMonth = m; selectedYear = y;
+        m1.value = m; m2.value = m;
+        y1.value = y; y2.value = y;
+        renderMonthlyList();
+        renderPrintDocument();
+      };
+
+      syncSelectors(selectedMonth, selectedYear);
+      m1.addEventListener("change", () => syncSelectors(parseInt(m1.value, 10), selectedYear));
+      y1.addEventListener("change", () => syncSelectors(selectedMonth, parseInt(y1.value, 10)));
+      m2.addEventListener("change", () => syncSelectors(parseInt(m2.value, 10), selectedYear));
+      y2.addEventListener("change", () => syncSelectors(selectedMonth, parseInt(y2.value, 10)));
+    }
+
+    function getFilteredTours() {
+      const prefix = `${selectedYear}-${String(selectedMonth + 1).padStart(2, "0")}`;
+      return tours.filter(t => (t.date || "").startsWith(prefix));
+    }
+
+    // ==================== 9. VILLAGE SEARCHABLE DROPDOWN ====================
+    const villageInp = document.getElementById("inp-village");
+    const villageDropdown = document.getElementById("village-dropdown");
+    const clearVillageBtn = document.getElementById("clear-village-btn");
+    const saveVillageBtn = document.getElementById("save-village-btn");
+
+    function getAllVillages() {
+      const custom = Array.isArray(profile.customVillages) ? profile.customVillages : [];
+      return Array.from(new Set([...custom, ...PRELOADED_VILLAGES]));
+    }
+
+    function renderVillageDropdown(queryStr = "") {
+      const q = queryStr.trim().toLowerCase();
+      const all = getAllVillages();
+      const matches = q ? all.filter(v => v.toLowerCase().includes(q)) : all.slice(0, 45);
+
+      clearVillageBtn.classList.toggle("hidden", !queryStr);
+      const exactMatch = all.some(v => v.toLowerCase() === q);
+      saveVillageBtn.classList.toggle("hidden", !q || exactMatch);
+
+      if (matches.length === 0) {
+        villageDropdown.innerHTML = `<div style="padding:12px; font-size:12px; color:#64748b; text-align:center;">No preset match. Use <strong>"${queryStr}"</strong> or tap "+ Save Village".</div>`;
+      } else {
+        const customSet = new Set(profile.customVillages || []);
+        villageDropdown.innerHTML = matches.map(v => `
+          <button type="button" class="village-opt">
+            <span>${v}</span>
+            ${customSet.has(v) ? '<span class="badge-saved">Saved</span>' : ''}
+          </button>
+        `).join("");
+
+        villageDropdown.querySelectorAll(".village-opt").forEach((btn, idx) => {
+          btn.addEventListener("click", () => {
+            villageInp.value = matches[idx];
+            villageDropdown.classList.add("hidden");
+            clearVillageBtn.classList.remove("hidden");
+            saveVillageBtn.classList.add("hidden");
+          });
+        });
+      }
+      villageDropdown.classList.remove("hidden");
+    }
+
+    villageInp.addEventListener("focus", () => renderVillageDropdown(villageInp.value));
+    villageInp.addEventListener("input", () => renderVillageDropdown(villageInp.value));
+    clearVillageBtn.addEventListener("click", () => {
+      villageInp.value = "";
+      villageInp.focus();
+      renderVillageDropdown("");
+    });
+    document.addEventListener("click", (e) => {
+      if (!villageInp.contains(e.target) && !villageDropdown.contains(e.target)) {
+        villageDropdown.classList.add("hidden");
+      }
+    });
+
+    async function saveNewCustomVillage(name) {
+      const trimmed = name.trim();
+      if (!trimmed || !currentUser) return;
+      const updated = Array.from(new Set([...(profile.customVillages || []), trimmed]));
+      setSyncStatus("syncing");
+      try {
+        await setDoc(doc(db, "users", currentUser.uid, "meta", "profile"), { ...profile, customVillages: updated });
+        showToast(`"${trimmed}" saved to Cloud!`);
+      } catch (err) {
+        showToast("Failed to save village", "error");
+        setSyncStatus("error");
+      }
+    }
+
+    saveVillageBtn.addEventListener("click", () => {
+      saveNewCustomVillage(villageInp.value);
+      saveVillageBtn.classList.add("hidden");
+    });
+
+    // ==================== 10. TOUR FORM LOGIC ====================
+    const inpDate = document.getElementById("inp-date");
+    const inpDepPlace = document.getElementById("inp-dep-place");
+    const inpTDep = document.getElementById("inp-t-dep");
+    const inpTVilArr = document.getElementById("inp-t-vil-arr");
+    const inpTVilDep = document.getElementById("inp-t-vil-dep");
+    const inpTRetArr = document.getElementById("inp-t-ret-arr");
+    const inpMode = document.getElementById("inp-mode");
+    const inpKmGoing = document.getElementById("inp-km-going");
+    const inpKmReturn = document.getElementById("inp-km-return");
+    const inpPurpose = document.getElementById("inp-purpose");
+
+    inpKmGoing.addEventListener("input", () => {
+      if (!returnKmManuallyEdited) inpKmReturn.value = inpKmGoing.value;
+      updateLiveCalc();
+    });
+    inpKmReturn.addEventListener("input", () => {
+      returnKmManuallyEdited = true;
+      updateLiveCalc();
+    });
+    [inpTDep, inpTRetArr].forEach(el => el.addEventListener("input", updateLiveCalc));
+
+    document.querySelectorAll(".purpose-chip").forEach(chip => {
+      chip.addEventListener("click", () => { inpPurpose.value = chip.textContent; });
+    });
+
+    function updateLiveCalc() {
+      const m = computeTourMetrics({
+        depTime: inpTDep.value,
+        retArrTime: inpTRetArr.value,
+        goingKm: inpKmGoing.value,
+        returnKm: inpKmReturn.value
+      });
+      document.getElementById("calc-duration-badge").textContent = `${m.durHours.toFixed(1)} hrs`;
+      document.getElementById("calc-fare-going").textContent = `₹${m.goingFare}`;
+      document.getElementById("calc-fare-return").textContent = `₹${m.returnFare}`;
+      document.getElementById("calc-da").textContent = `₹${m.da}`;
+      document.getElementById("calc-total").textContent = `₹${m.grandTotal}`;
+      document.getElementById("calc-da-rule-hint").textContent = `≤4h: ₹0 | >4h: ₹${profile.halfDaRate} | >8h: ₹${profile.fullDaRate}`;
+    }
+
+    function resetTourForm() {
+      const todayIso = new Date().toISOString().split("T")[0];
+      document.getElementById("tour-form").reset();
+      document.getElementById("edit-tour-id").value = "";
+      document.getElementById("form-title").textContent = "Add Daily Tour Entry";
+      document.getElementById("save-tour-btn-text").textContent = "Save Entry to Cloud";
+      document.getElementById("cancel-edit-btn").classList.add("hidden");
+      inpDate.value = todayIso;
+      inpDepPlace.value = profile.hq || "देवरी";
+      inpTDep.value = "12:30";
+      inpTVilArr.value = "13:00";
+      inpTVilDep.value = "16:30";
+      inpTRetArr.value = "17:00";
+      inpMode.value = "BIKE";
+      returnKmManuallyEdited = false;
+      clearVillageBtn.classList.add("hidden");
+      saveVillageBtn.classList.add("hidden");
+      updateLiveCalc();
+    }
+
+    document.getElementById("cancel-edit-btn").addEventListener("click", () => {
+      resetTourForm();
+      switchTab("list");
+    });
+
+    document.getElementById("tour-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const editId = document.getElementById("edit-tour-id").value;
+      const tourData = {
+        date: inpDate.value,
+        depPlace: inpDepPlace.value.trim() || profile.hq,
+        village: villageInp.value.trim(),
+        depTime: inpTDep.value,
+        vilArrTime: inpTVilArr.value,
+        vilDepTime: inpTVilDep.value,
+        retArrTime: inpTRetArr.value,
+        mode: inpMode.value,
+        goingKm: parseFloat(inpKmGoing.value) || 0,
+        returnKm: parseFloat(inpKmReturn.value) || 0,
+        purpose: inpPurpose.value.trim(),
+        updatedAt: Date.now()
+      };
+
+      setSyncStatus("syncing");
+      try {
+        if (editId) {
+          await updateDoc(doc(db, "users", currentUser.uid, "tours", editId), tourData);
+          showToast("Tour updated & synced!");
+        } else {
+          await addDoc(collection(db, "users", currentUser.uid, "tours"), tourData);
+          showToast("Tour saved to Cloud!");
+        }
+
+        const [y, m] = tourData.date.split("-");
+        selectedYear = parseInt(y, 10);
+        selectedMonth = parseInt(m, 10) - 1;
+        document.getElementById("filter-month").value = selectedMonth;
+        document.getElementById("filter-year").value = selectedYear;
+        document.getElementById("print-month-sync").value = selectedMonth;
+        document.getElementById("print-year-sync").value = selectedYear;
+
+        resetTourForm();
+        switchTab("list");
+      } catch (err) {
+        console.error(err);
+        showToast("Failed to save entry", "error");
+        setSyncStatus("error");
+      }
+    });
+
+    window.editTour = function(id) {
+      const t = tours.find(x => x.id === id);
+      if (!t) return;
+      document.getElementById("edit-tour-id").value = t.id;
+      document.getElementById("form-title").textContent = "Edit Tour Entry";
+      document.getElementById("save-tour-btn-text").textContent = "Update Entry in Cloud";
+      document.getElementById("cancel-edit-btn").classList.remove("hidden");
+
+      inpDate.value = t.date;
+      inpDepPlace.value = t.depPlace || profile.hq;
+      villageInp.value = t.village;
+      inpTDep.value = t.depTime;
+      inpTVilArr.value = t.vilArrTime;
+      inpTVilDep.value = t.vilDepTime;
+      inpTRetArr.value = t.retArrTime;
+      inpMode.value = t.mode || "BIKE";
+      inpKmGoing.value = t.goingKm;
+      inpKmReturn.value = t.returnKm;
+      returnKmManuallyEdited = t.goingKm !== t.returnKm;
+      inpPurpose.value = t.purpose;
+
+      updateLiveCalc();
+      switchTab("add");
+    };
+
+    window.deleteTour = async function(id) {
+      const ok = await showConfirm("Delete Entry", "Permanently delete this tour entry from Cloud?");
+      if (!ok || !currentUser) return;
+      setSyncStatus("syncing");
+      try {
+        await deleteDoc(doc(db, "users", currentUser.uid, "tours", id));
+        showToast("Entry deleted", "info");
+      } catch (err) {
+        showToast("Failed to delete", "error");
+        setSyncStatus("error");
+      }
+    };
+
+    // ==================== 11. RENDER MONTHLY LIST ====================
+    function renderMonthlyList() {
+      const list = getFilteredTours();
+      let sumKm = 0, sumFare = 0, sumDa = 0, sumTotal = 0;
+
+      list.forEach(t => {
+        const m = computeTourMetrics(t);
+        sumKm += (parseFloat(t.goingKm) || 0) + (parseFloat(t.returnKm) || 0);
+        sumFare += m.totalFare;
+        sumDa += m.da;
+        sumTotal += m.grandTotal;
+      });
+
+      document.getElementById("kpi-tours").textContent = list.length;
+      document.getElementById("kpi-km").textContent = `${Number.isInteger(sumKm) ? sumKm : sumKm.toFixed(1)} km`;
+      document.getElementById("kpi-fare").textContent = `₹${sumFare}`;
+      document.getElementById("kpi-da").textContent = `₹${sumDa}`;
+      document.getElementById("kpi-total").textContent = `₹${sumTotal}`;
+      document.getElementById("entries-count-badge").textContent = `${list.length} ${list.length === 1 ? 'entry' : 'entries'}`;
+
+      const container = document.getElementById("tour-list-container");
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <strong>No tours for ${HINDI_MONTHS[selectedMonth]} ${selectedYear}</strong>
+            <p>Add your daily tour to build the monthly TA bill.</p>
+            <button onclick="switchTab('add')" class="btn btn-primary btn-sm">+ Add First Entry</button>
+          </div>`;
+      } else {
+        container.innerHTML = list.map((t, i) => {
+          const m = computeTourMetrics(t);
+          const totalKm = (parseFloat(t.goingKm) || 0) + (parseFloat(t.returnKm) || 0);
+          return `
+            <div class="tour-item">
+              <div style="min-width:0;">
+                <div class="tour-top">
+                  <span class="tour-num">${i + 1}</span>
+                  <span class="tour-date">${formatDateDDMMYYYY(t.date)}</span>
+                  <span class="tour-village">${t.village}</span>
+                  <span class="tour-da-pill">${m.durHours.toFixed(1)}h → ₹${m.da} DA</span>
+                </div>
+                <div class="tour-purpose" style="margin: 5px 0;">${t.purpose}</div>
+                <div class="tour-meta">
+                  <span>🕒 ${formatTime12h(t.depTime)} – ${formatTime12h(t.retArrTime)}</span>
+                  <span>🏍️ ${t.mode} (${totalKm} km)</span>
+                  <span>Fare: ₹${m.totalFare}</span>
+                </div>
+              </div>
+              <div class="tour-footer">
+                <div>
+                  <div style="font-size:10px; font-weight:700; color:#94a3b8; text-transform:uppercase;">Day Total</div>
+                  <div class="tour-amount">₹${m.grandTotal}</div>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <button onclick="editTour('${t.id}')" class="icon-btn edit" title="Edit">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                  </button>
+                  <button onclick="deleteTour('${t.id}')" class="icon-btn del" title="Delete">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>`;
+        }).join("");
+      }
+    }
+
+    // ==================== 12. RENDER OFFICIAL 2-PAGE HINDI PRINT ====================
+    function renderPrintDocument() {
+      const list = getFilteredTours();
+      const hindiMonth = HINDI_MONTHS[selectedMonth];
+      let sumFare = 0, sumDa = 0, sumTotal = 0;
+
+      const page1Rows = list.map((t, idx) => {
+        const m = computeTourMetrics(t);
+        sumFare += m.totalFare;
+        sumDa += m.da;
+        sumTotal += m.grandTotal;
+        const depPlace = t.depPlace || profile.hq;
+
+        return `
+          <tr>
+            <td class="t-center t-bold">${idx + 1}</td>
+            <td class="t-center">${depPlace}</td>
+            <td class="t-center nowrap">${formatDateDDMMYYYY(t.date)}</td>
+            <td class="t-center nowrap">${formatTime12h(t.depTime)}</td>
+            <td class="t-center t-bold">${t.village}</td>
+            <td class="t-center nowrap">${formatDateDDMMYYYY(t.date)}</td>
+            <td class="t-center nowrap">${formatTime12h(t.vilArrTime)}</td>
+            <td>${t.purpose}</td>
+            <td class="t-center">${t.mode}</td>
+            <td class="t-center">${t.goingKm}</td>
+            <td class="t-right">${m.goingFare}</td>
+            <td class="t-right">${m.da > 0 ? m.da.toFixed(2) : ''}</td>
+            <td class="t-right t-bold">${m.goingFare + m.da}</td>
+          </tr>
+          <tr>
+            <td class="t-center"></td>
+            <td class="t-center">${t.village}</td>
+            <td class="t-center nowrap">${formatDateDDMMYYYY(t.date)}</td>
+            <td class="t-center nowrap">${formatTime12h(t.vilDepTime)}</td>
+            <td class="t-center">${depPlace}</td>
+            <td class="t-center nowrap">${formatDateDDMMYYYY(t.date)}</td>
+            <td class="t-center nowrap">${formatTime12h(t.retArrTime)}</td>
+            <td>वापसी</td>
+            <td class="t-center">${t.mode}</td>
+            <td class="t-center">${t.returnKm}</td>
+            <td class="t-right">${m.returnFare}</td>
+            <td class="t-right"></td>
+            <td class="t-right">${m.returnFare}</td>
+          </tr>`;
+      }).join("");
+
+      const page2Rows = list.map(t => `
+        <tr>
+          <td class="t-center nowrap" style="width:15%;">${formatDateDDMMYYYY(t.date)}</td>
+          <td class="t-center t-bold" style="width:25%;">${t.village}</td>
+          <td style="width:60%;">${t.purpose}</td>
+        </tr>`).join("");
+
+      document.getElementById("print-document").innerHTML = `
+        <!-- PAGE 1: यात्रा व्यय पत्रक -->
+        <div>
+          <div class="sheet-title">
+            मध्य प्रदेश ग्रामीण बैंक, शाखा / कार्यालयः ${profile.branch}, माह: ${hindiMonth} ${selectedYear} के लिए यात्रा व्यय पत्रक
+          </div>
+          <div class="sheet-emp-bar">
+            <span>(1) नामः ${profile.name}</span>
+            <span>(2) कूट सं. ${profile.empCode}</span>
+            <span>(3) पद नामः ${profile.designation}</span>
+            <span>(4) दैनिक भत्ते की दर: ${profile.fullDaRate}</span>
+            <span>(5) मुख्यालयः ${profile.hq}</span>
+          </div>
+
+          <table class="official-table">
+            <thead>
+              <tr>
+                <th rowspan="2" style="width:3%;">क्रं</th>
+                <th colspan="3">प्रस्थान</th>
+                <th colspan="3">आगमन</th>
+                <th rowspan="2" style="width:22%;">यात्रा का उद्देश्य</th>
+                <th rowspan="2" style="width:6%;">साधन</th>
+                <th rowspan="2" style="width:6%;">दूरी कि. मी.</th>
+                <th rowspan="2" style="width:7%;">किराया राशि</th>
+                <th rowspan="2" style="width:8%;">भत्ते की राशि</th>
+                <th rowspan="2" style="width:7%;">योग</th>
+              </tr>
+              <tr>
+                <th>स्थान</th><th>दिनांक</th><th>समय</th>
+                <th>स्थान</th><th>दिनांक</th><th>समय</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.length ? page1Rows : '<tr><td colspan="13" class="t-center" style="padding:18px; color:#64748b;">इस माह के लिए कोई यात्रा विवरण दर्ज नहीं है।</td></tr>'}
+            </tbody>
+            <tfoot>
+              <tr style="background:#f8fafc; font-weight:700;">
+                <td colspan="10" class="t-right" style="padding-right:10px;">कुल</td>
+                <td class="t-right">${sumFare}</td>
+                <td class="t-right">${sumDa.toFixed(2)}</td>
+                <td class="t-right">${sumTotal}</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="declarations">
+            <div>1) प्रवास भत्ता पत्रक में दर्शाई गई दिनांकों का भुगतान पूर्व में इस या किसी भी संस्था से प्राप्त नहीं किया है। 2) ऑटो चार्ज अलग से दर्शाए एवं ऑटो या टैक्सी का नं भी लिखे</div>
+            <div>3) संभंधित यात्रा टिकट ।</div>
+            <div class="t-bold">4) खाता क्र. ${profile.accountNo} शाखा ${profile.branch} में जमा करें।</div>
+          </div>
+
+          <div class="sig-grid-3">
+            <div>
+              <div>स्थानः <strong>${profile.hq}</strong></div>
+              <div>दिनांक: ___________________</div>
+              <div class="t-bold">अनुसंशित राशिः रु. ${sumTotal}</div>
+              <div style="margin-top:14px;">(हस्ताक्षर)</div>
+              <div>पदः ___________________</div>
+              <div>शाखा/विभागः ___________________</div>
+            </div>
+            <div>
+              <div>क्र. ___________________</div>
+              <div>स्वीकृत राशिः रु. ___________________</div>
+              <div style="margin-top:14px;">हस्ताक्षर : ___________________</div>
+              <div>पदनाम : ___________________</div>
+              <div>दिनांक: ___________________</div>
+            </div>
+            <div class="sig-applicant-col">
+              <div class="sig-line">आवेदक के हस्ताक्षर</div>
+              <div style="font-size:11px; margin-top:2px;">${profile.name} (${profile.empCode})</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 2: प्रवास पंजी -->
+        <div class="page-2-section">
+          <div style="text-align:center; margin-bottom:12px;">
+            <div style="font-size:17px; font-weight:700; text-decoration:underline;">प्रवास पंजी</div>
+            <div style="font-size:12px; font-weight:700; margin-top:4px;">
+              माह: ${hindiMonth} ${selectedYear} &nbsp;|&nbsp; नाम: ${profile.name} (${profile.empCode}) &nbsp;|&nbsp; शाखा: ${profile.branch}
+            </div>
+          </div>
+
+          <table class="official-table" style="font-size:12px;">
+            <thead>
+              <tr>
+                <th>दिनांक</th>
+                <th>स्थान</th>
+                <th>प्रवास के दौरान किये गए कार्यों का विवरण</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.length ? page2Rows : '<tr><td colspan="3" class="t-center" style="padding:18px; color:#64748b;">इस माह के लिए कोई प्रवास विवरण दर्ज नहीं है।</td></tr>'}
+            </tbody>
+          </table>
+
+          <div class="sig-flex-2">
+            <div class="sig-line">आवेदक के हस्ताक्षर</div>
+            <div class="sig-line">दौरा प्रमाणित</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== 13. PROFILE, VILLAGES & BACKUP ====================
+    function applyProfileToUI() {
+      document.getElementById("header-emp-info").textContent = `${profile.name} (${profile.empCode}) • ${profile.branch}`;
+      document.getElementById("prof-uid-badge").textContent = profile.empCode;
+      document.getElementById("prof-name").value = profile.name;
+      document.getElementById("prof-code").value = profile.empCode;
+      document.getElementById("prof-desig").value = profile.designation;
+      document.getElementById("prof-branch").value = profile.branch;
+      document.getElementById("prof-hq").value = profile.hq;
+      document.getElementById("prof-account").value = profile.accountNo;
+      document.getElementById("prof-full-da").value = profile.fullDaRate;
+      document.getElementById("prof-half-da").value = profile.halfDaRate;
+      document.getElementById("prof-fare-rate").value = profile.fareRate;
+
+      if (!document.getElementById("edit-tour-id").value) {
+        inpDepPlace.value = profile.hq || "देवरी";
+      }
+
+      const cvList = document.getElementById("custom-villages-list");
+      const custom = profile.customVillages || [];
+      if (custom.length === 0) {
+        cvList.innerHTML = `<span style="font-size:12px; color:#94a3b8;">No custom villages saved yet.</span>`;
+      } else {
+        cvList.innerHTML = custom.map(v => `
+          <span class="cv-chip">
+            <span>${v}</span>
+            <button type="button" onclick="removeCustomVillage('${v.replace(/'/g, "\\'")}')">&times;</button>
+          </span>`).join("");
+      }
+    }
+
+    window.removeCustomVillage = async function(name) {
+      if (!currentUser) return;
+      const updated = (profile.customVillages || []).filter(v => v !== name);
+      setSyncStatus("syncing");
+      try {
+        await setDoc(doc(db, "users", currentUser.uid, "meta", "profile"), { ...profile, customVillages: updated });
+        showToast("Village removed", "info");
+      } catch (err) {
+        showToast("Failed to remove", "error");
+        setSyncStatus("error");
+      }
+    };
+
+    document.getElementById("add-custom-village-btn").addEventListener("click", () => {
+      const inp = document.getElementById("new-custom-village-inp");
+      if (inp.value.trim()) {
+        saveNewCustomVillage(inp.value);
+        inp.value = "";
+      }
+    });
+
+    document.getElementById("profile-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      setSyncStatus("syncing");
+      const updated = {
+        ...profile,
+        name: document.getElementById("prof-name").value.trim(),
+        empCode: document.getElementById("prof-code").value.trim(),
+        designation: document.getElementById("prof-desig").value.trim(),
+        branch: document.getElementById("prof-branch").value.trim(),
+        hq: document.getElementById("prof-hq").value.trim(),
+        accountNo: document.getElementById("prof-account").value.trim(),
+        fullDaRate: parseFloat(document.getElementById("prof-full-da").value) || 1800,
+        halfDaRate: parseFloat(document.getElementById("prof-half-da").value) || 900,
+        fareRate: parseFloat(document.getElementById("prof-fare-rate").value) || 4.5
+      };
+      try {
+        await setDoc(doc(db, "users", currentUser.uid, "meta", "profile"), updated);
+        showToast("Profile saved to Cloud!");
+      } catch (err) {
+        showToast("Failed to save profile", "error");
+        setSyncStatus("error");
+      }
+    });
+
+    document.getElementById("export-json-btn").addEventListener("click", () => {
+      const payload = { exportedAt: new Date().toISOString(), profile, tours };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `MPGB_TA_Backup_${profile.empCode}_${new Date().toISOString().split("T")[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup JSON downloaded!");
+    });
+
+    document.getElementById("import-json-input").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file || !currentUser) return;
+      setSyncStatus("syncing");
+      try {
+        const data = JSON.parse(await file.text());
+        if (data.profile) {
+          await setDoc(doc(db, "users", currentUser.uid, "meta", "profile"), { ...profile, ...data.profile });
+        }
+        if (Array.isArray(data.tours)) {
+          const toursCol = collection(db, "users", currentUser.uid, "tours");
+          for (const t of data.tours) {
+            const { id, ...rest } = t;
+            await addDoc(toursCol, rest);
+          }
+        }
+        showToast("Backup imported & synced to Cloud!");
+      } catch (err) {
+        showToast("Invalid JSON backup file", "error");
+        setSyncStatus("error");
+      }
+      e.target.value = "";
+    });
+
+    // ==================== 14. INIT ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      initMonthYearSelectors();
+      resetTourForm();
+      switchTab("add");
+    });
+  </script>
+</body>
+</html>
