@@ -15,6 +15,9 @@
   <!-- Custom SVG App Icon -->
   <link id="pwa-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230B1F3A'/%3E%3Cstop offset='100%25' stop-color='%231D4ED8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Crect x='14' y='14' width='152' height='152' rx='30' fill='none' stroke='%23F59E0B' stroke-opacity='0.4' stroke-width='3'/%3E%3Cpolygon points='90,34 136,58 44,58' fill='%23F59E0B'/%3E%3Crect x='54' y='64' width='12' height='42' rx='3' fill='%23FFFFFF'/%3E%3Crect x='84' y='64' width='12' height='42' rx='3' fill='%23FFFFFF'/%3E%3Crect x='114' y='64' width='12' height='42' rx='3' fill='%23FFFFFF'/%3E%3Crect x='44' y='110' width='92' height='9' rx='4' fill='%23F59E0B'/%3E%3Crect x='56' y='128' width='68' height='28' rx='10' fill='%232563EB'/%3E%3Ctext x='90' y='148' font-family='sans-serif' font-size='16' font-weight='800' fill='%23FFFFFF' text-anchor='middle'%3EMPGB%3C/text%3E%3C/svg%3E" />
 
+  <!-- iOS Home Screen Direct PDF Export Engine -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+
   <style>
     /* ==================== 1. EXECUTIVE FINTECH DESIGN TOKENS ==================== */
     :root {
@@ -1356,7 +1359,7 @@
           </p>
         </div>
         <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-muted); padding: 4px 2px;">
-          <span>Version: <strong style="color: var(--navy-900);">v4.0 Unified Suite</strong></span>
+          <span>Version: <strong style="color: var(--navy-900);">v4.1 iOS-Ready Suite</strong></span>
           <span>Privacy: <strong style="color: var(--emerald-text);">Isolated Cloud Sync</strong></span>
         </div>
       </div>
@@ -1491,7 +1494,7 @@
           </div>
         </div>
 
-        <!-- Contextual Desktop Sub-Nav (Changes based on active Module) -->
+        <!-- Contextual Desktop Sub-Nav -->
         <nav id="desktop-nav-ta" class="desktop-nav hidden">
           <button data-tab="dashboard" class="nav-btn-desktop active">Dashboard</button>
           <button data-tab="add" class="nav-btn-desktop">New Entry</button>
@@ -1611,7 +1614,7 @@
             </div>
             <div>
               <div style="font-size: 13.5px; font-weight: 700; color: var(--navy-900);">About Developer &amp; Send Feedback</div>
-              <div style="font-size: 11.5px; color: var(--text-muted);">MPGB Portal v4.0 • More modules coming soon</div>
+              <div style="font-size: 11.5px; color: var(--text-muted);">MPGB Portal v4.1 • iOS Direct PDF Ready</div>
             </div>
           </div>
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
@@ -2528,7 +2531,7 @@
     };
     let tours = [];
     let customVillages = [];
-    let emiPlans = []; // Isolated field in users/{uid}
+    let emiPlans = [];
 
     let selectedVillages = [];
     let currentDropdownMatches = [];
@@ -3826,10 +3829,50 @@
       `;
     }
 
+    // ==================== iOS HOME SCREEN DIRECT PDF EXPORT ====================
+    async function exportIOSStandalonePDF(element, filename, orientation = "portrait") {
+      showToast("Generating PDF for iPhone...", "info");
+      try {
+        const opt = {
+          margin: 6,
+          filename: filename,
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, logging: false },
+          jsPDF: { unit: "mm", format: "a4", orientation: orientation },
+          pagebreak: { mode: ["css", "legacy"] }
+        };
+
+        const pdfBlob = await window.html2pdf().set(opt).from(element).outputPdf("blob");
+        const pdfFile = new File([pdfBlob], filename, { type: "application/pdf" });
+
+        if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+          await navigator.share({
+            files: [pdfFile],
+            title: filename
+          });
+        } else {
+          const url = URL.createObjectURL(pdfBlob);
+          window.open(url, "_blank");
+        }
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          showToast("PDF export failed. Try opening in Safari.", "error");
+        }
+      }
+    }
+
     window.printTA = function() {
       document.body.classList.remove("print-emi-proposal", "print-emi-amort");
       document.body.classList.add("print-ta");
-      window.print();
+
+      if (window.navigator.standalone === true && window.html2pdf) {
+        renderPrintDocument();
+        const el = document.getElementById("print-document");
+        const fname = `MPGB_TA_Bill_${profile.empCode}_${HINDI_MONTHS[selectedMonth]}_${selectedYear}.pdf`;
+        exportIOSStandalonePDF(el, fname, "landscape");
+      } else {
+        window.print();
+      }
     };
 
     // ==================== 14. CLEAN & SPACIOUS EMI CALCULATOR ENGINE ====================
@@ -4174,7 +4217,15 @@
       document.body.classList.remove("print-ta", "print-emi-proposal", "print-emi-amort");
       document.body.classList.add(modeClass);
       updateEmiPrintMeta();
-      window.print();
+
+      if (window.navigator.standalone === true && window.html2pdf) {
+        const cust = (document.getElementById("emi-cust-name").value.trim() || "Customer").replace(/\s+/g, "_");
+        const targetId = modeClass === "print-emi-amort" ? "emi-pane-amort" : "module-emi";
+        const fname = `MPGB_EMI_${cust}.pdf`;
+        exportIOSStandalonePDF(document.getElementById(targetId), fname, "portrait");
+      } else {
+        window.print();
+      }
     };
 
     // ==================== 15. PROFILE, CUSTOM VILLAGES & BACKUP ====================
