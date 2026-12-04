@@ -20,9 +20,8 @@
     --radius: 12px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
 
-  /* Top App Switcher Header */
   .top-nav {
     background: linear-gradient(135deg, var(--primary-dark), var(--primary));
     color: #fff;
@@ -32,37 +31,36 @@
     z-index: 100;
     box-shadow: 0 2px 10px rgba(0,0,0,0.15);
   }
-  .nav-row { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: auto; gap: 10px; }
-  .brand { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-  .brand span { background: var(--accent); padding: 2px 8px; border-radius: 6px; font-size: 11px; }
-  .nav-links { display: flex; gap: 8px; }
+  .nav-row { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: auto; gap: 8px; }
+  .brand { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .brand span { background: var(--accent); padding: 2px 7px; border-radius: 6px; font-size: 11px; }
+  .nav-links { display: flex; gap: 6px; align-items: center; }
   .nav-btn {
     text-decoration: none;
     color: #fff;
     background: rgba(255,255,255,0.15);
-    padding: 6px 12px;
+    padding: 6px 11px;
     border-radius: 8px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     border: 1px solid rgba(255,255,255,0.2);
     cursor: pointer;
   }
   .nav-btn.active { background: #fff; color: var(--primary); }
 
-  /* Sub Tabs */
   .tabs {
     display: flex;
     background: #fff;
     border-bottom: 1px solid var(--border);
     position: sticky;
-    top: 52px;
+    top: 50px;
     z-index: 90;
     overflow-x: auto;
   }
   .tab-btn {
     flex: 1;
-    min-width: 110px;
-    padding: 12px 8px;
+    min-width: 105px;
+    padding: 11px 8px;
     border: none;
     background: none;
     font-weight: 600;
@@ -74,19 +72,19 @@
   }
   .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); background: #f8fafc; }
 
-  .container { max-width: 1100px; margin: 14px auto; padding: 0 12px; }
+  .container { max-width: 1100px; margin: 12px auto; padding: 0 12px; }
   .section { display: none; }
   .section.active { display: block; }
 
   .card {
     background: var(--card);
     border-radius: var(--radius);
-    padding: 16px;
-    margin-bottom: 14px;
+    padding: 15px;
+    margin-bottom: 12px;
     box-shadow: 0 1px 4px rgba(0,0,0,0.06);
     border: 1px solid #e2e8f0;
   }
-  .card-title { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+  .card-title { font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
 
   .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -95,10 +93,10 @@
     .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
   }
 
-  label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
   input, select {
     width: 100%;
-    padding: 10px 12px;
+    padding: 9px 11px;
     border: 1px solid var(--border);
     border-radius: 8px;
     font-size: 14px;
@@ -121,20 +119,17 @@
   }
   .chip:hover { background: var(--primary); color: #fff; }
 
-  /* Tables */
   .table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); }
   table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: right; }
-  th { background: #f1f5f9; color: var(--primary-dark); font-weight: 700; padding: 10px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-  td { padding: 9px 8px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+  th { background: #f1f5f9; color: var(--primary-dark); font-weight: 700; padding: 9px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 8px 8px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
   th:first-child, td:first-child { text-align: center; font-weight: 700; }
   tr.selected-row { background: #eff6ff; outline: 2px solid var(--primary); }
   tr:hover { background: #f8fafc; cursor: pointer; }
-
   .sub-val { display: block; font-size: 11px; color: var(--muted); font-weight: 500; }
 
-  /* Buttons */
   .btn {
-    padding: 10px 16px;
+    padding: 10px 14px;
     border: none;
     border-radius: 8px;
     font-weight: 700;
@@ -143,7 +138,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 5px;
   }
   .btn-primary { background: var(--primary); color: #fff; }
   .btn-accent { background: var(--accent); color: #fff; }
@@ -151,7 +146,6 @@
   .btn-danger { background: #fee2e2; color: var(--danger); }
   .btn-sm { padding: 6px 10px; font-size: 12px; }
 
-  /* Deductions & FOIR */
   .ded-item {
     display: grid;
     grid-template-columns: 1.4fr 1fr 1fr 0.8fr auto;
@@ -163,43 +157,53 @@
     border: 1px solid #e2e8f0;
     margin-bottom: 8px;
   }
-  @media (max-width: 700px) {
-    .ded-item { grid-template-columns: 1fr 1fr; }
-  }
+  @media (max-width: 700px) { .ded-item { grid-template-columns: 1fr 1fr; } }
 
   .foir-box {
     background: linear-gradient(135deg, #f8fafc, #eff6ff);
     border: 1px solid #bfdbfe;
     border-radius: 12px;
-    padding: 16px;
+    padding: 15px;
   }
   .meter-bg { height: 12px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin: 10px 0; }
   .meter-fill { height: 100%; width: 0%; transition: 0.3s; background: var(--success); }
 
   .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
   @media (max-width: 600px) { .stat-grid { grid-template-columns: 1fr; } }
-  .stat-card { background: #fff; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0; }
+  .stat-card { background: #fff; padding: 11px; border-radius: 8px; border: 1px solid #e2e8f0; }
   .stat-label { font-size: 11px; color: var(--muted); font-weight: 600; }
-  .stat-num { font-size: 18px; font-weight: 800; color: var(--primary-dark); margin-top: 2px; }
+  .stat-num { font-size: 17px; font-weight: 800; color: var(--primary-dark); margin-top: 2px; }
 
-  /* Floating Action Bar */
   .bottom-bar {
     position: fixed;
     bottom: 0; left: 0; right: 0;
     background: #fff;
     border-top: 1px solid var(--border);
-    padding: 10px 14px;
+    padding: 10px 12px;
     display: flex;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     z-index: 95;
   }
 
-  /* Print Styles */
+  .auth-banner {
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    color: #92400e;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
   .print-header { display: none; }
   @media print {
     body { background: #fff; padding: 0; font-size: 11px; }
-    .top-nav, .tabs, .bottom-bar, .no-print { display: none !important; }
+    .top-nav, .tabs, .bottom-bar, .no-print, .auth-banner { display: none !important; }
     .container { max-width: 100%; margin: 0; padding: 0; }
     .card { box-shadow: none; border: 1px solid #999; padding: 10px; margin-bottom: 10px; break-inside: avoid; }
     .print-header {
@@ -220,34 +224,37 @@
 </head>
 <body class="print-proposal">
 
-<!-- Top Switcher Bar -->
 <div class="top-nav">
   <div class="nav-row">
     <div class="brand">MPGB Portal <span>EMI Calculator</span></div>
     <div class="nav-links">
       <a href="index.html" class="nav-btn">← TA Bill</a>
-      <button class="nav-btn active">EMI Calculator</button>
+      <button class="nav-btn active">EMI Calc</button>
     </div>
   </div>
 </div>
 
-<!-- Print Only Official Header -->
 <div class="print-header">
   <h2>Madhya Pradesh Gramin Bank — Loan & Repayment Sheet</h2>
-  <p id="printMeta">Branch: Deori (Raisen) | Date: <span id="printDate"></span></p>
+  <p id="printMeta">Branch: Deori (Raisen)</p>
 </div>
 
-<!-- Navigation Tabs -->
 <div class="tabs no-print">
   <button class="tab-btn active" onclick="switchTab('matrix', this)">1. EMI Matrix</button>
   <button class="tab-btn" onclick="switchTab('amort', this)">2. Amortisation</button>
   <button class="tab-btn" onclick="switchTab('foir', this)">3. FOIR & NTHP</button>
-  <button class="tab-btn" onclick="switchTab('saved', this)">4. Saved Plans (<span id="savedCount">0</span>)</button>
+  <button class="tab-btn" onclick="switchTab('saved', this)">4. Cloud Plans (<span id="savedCount">0</span>)</button>
 </div>
 
 <div class="container">
 
-  <!-- Quick Customer Strip (Optional, No Mandatory Hassle) -->
+  <!-- Single Sign-On Status Banner -->
+  <div id="authBanner" class="auth-banner no-print">
+    <span>⚠️ Cloud sync ke liye ek baar TA Bill portal par login karein.</span>
+    <a href="index.html" class="btn btn-primary btn-sm" style="text-decoration:none;">Login Now</a>
+  </div>
+
+  <!-- Quick Customer Strip -->
   <div class="card" style="padding: 12px;">
     <div class="grid-3">
       <div>
@@ -270,7 +277,7 @@
     <div class="card">
       <div class="card-title">
         <span>Loan Parameters</span>
-        <span id="syncBadge" style="font-size:11px; color:var(--success);">● Ready (Offline + Cloud)</span>
+        <span id="syncBadge" style="font-size:11px; color:var(--warning);">⏳ Checking Cloud Session...</span>
       </div>
       <div class="grid-4">
         <div>
@@ -324,7 +331,7 @@
     </div>
   </div>
 
-  <!-- TAB 2: AMORTISATION SCHEDULE -->
+  <!-- TAB 2: AMORTISATION -->
   <div id="sec-amort" class="section">
     <div class="card">
       <div class="card-title">
@@ -370,7 +377,7 @@
     </div>
   </div>
 
-  <!-- TAB 3: FOIR & REPAYMENT CALCULATOR -->
+  <!-- TAB 3: FOIR & REPAYMENT -->
   <div id="sec-foir" class="section">
     <div class="card">
       <div class="card-title">1. Customer Income</div>
@@ -393,7 +400,7 @@
     <div class="card">
       <div class="card-title">
         <span>2. Existing Deductions / Liabilities</span>
-        <div class="no-print" style="display:flex; gap:6px;">
+        <div class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;">
           <button class="btn btn-outline btn-sm" onclick="addDeduction('monthly')">+ Monthly EMI</button>
           <button class="btn btn-outline btn-sm" onclick="addDeduction('halfyearly')">+ 6-Monthly</button>
           <button class="btn btn-outline btn-sm" onclick="addDeduction('ccod')">+ CC/OD Limit</button>
@@ -449,12 +456,12 @@
     </div>
   </div>
 
-  <!-- TAB 4: SAVED PLANS -->
+  <!-- TAB 4: SAVED CLOUD PLANS -->
   <div id="sec-saved" class="section">
     <div class="card">
       <div class="card-title">
-        <span>Saved Customer Calculations</span>
-        <button class="btn btn-outline btn-sm" onclick="exportBackup()">⬇ Backup JSON</button>
+        <span>Firebase Cloud Saved Plans (All Devices)</span>
+        <button class="btn btn-outline btn-sm" onclick="exportBackup()">⬇ JSON Backup</button>
       </div>
       <div id="savedList"></div>
     </div>
@@ -462,16 +469,175 @@
 
 </div>
 
-<!-- Sticky Bottom Bar -->
 <div class="bottom-bar no-print">
-  <button class="btn btn-primary" onclick="savePlan()">💾 Save Plan</button>
+  <button class="btn btn-primary" id="saveBtn" onclick="savePlanToCloud()">☁️ Save to Cloud</button>
   <button class="btn btn-accent" onclick="printMode('print-proposal')">🖨️ Print Proposal</button>
   <button class="btn btn-outline" onclick="printMode('print-amort')">📄 Print Schedule</button>
 </div>
 
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBoSBH61EF3d6LnLz7Aw3vVF8bcSUT6OV4",
+    authDomain: "mpgb-ta-bill.firebaseapp.com",
+    projectId: "mpgb-ta-bill",
+    storageBucket: "mpgb-ta-bill.firebasestorage.app",
+    messagingSenderId: "855311767024",
+    appId: "1:855311767024:web:686ba9869e8b44fce87935"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let currentUser = null;
+  let cloudPlans = [];
+  let unsubPlans = null;
+
+  onAuthStateChanged(auth, (user) => {
+    const badge = document.getElementById('syncBadge');
+    const banner = document.getElementById('authBanner');
+    if (user) {
+      currentUser = user;
+      const empId = (user.email || '').split('@')[0].toUpperCase() || 'CONNECTED';
+      badge.innerText = `● Cloud Synced (${empId})`;
+      badge.style.color = 'var(--success)';
+      banner.style.display = 'none';
+
+      if (unsubPlans) unsubPlans();
+      unsubPlans = onSnapshot(doc(db, "users", user.uid), (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          cloudPlans = Array.isArray(data.emiPlans) ? data.emiPlans : [];
+          renderSaved();
+        }
+      }, (err) => {
+        console.error("Snapshot error:", err);
+        badge.innerText = "⚠️ Sync Error";
+        badge.style.color = "var(--danger)";
+      });
+    } else {
+      currentUser = null;
+      cloudPlans = [];
+      renderSaved();
+      badge.innerText = "○ Not Logged In";
+      badge.style.color = "var(--warning)";
+      banner.style.display = 'flex';
+    }
+  });
+
+  window.savePlanToCloud = async function() {
+    if (!currentUser) {
+      alert("Pehle TA Bill portal par ek baar login karein taaki aapke cloud account me save ho sake.");
+      return;
+    }
+    const btn = document.getElementById('saveBtn');
+    const badge = document.getElementById('syncBadge');
+    btn.disabled = true;
+    btn.innerText = "⏳ Saving...";
+    badge.innerText = "⏳ Syncing...";
+
+    const plan = {
+      id: Date.now(),
+      date: new Date().toLocaleDateString('en-IN'),
+      custName: document.getElementById('custName').value || 'Walk-in Customer',
+      loanScheme: document.getElementById('loanScheme').value || 'Term Loan',
+      custRef: document.getElementById('custRef').value || '',
+      loanAmt: document.getElementById('loanAmt').value,
+      roi: document.getElementById('roi').value,
+      minYr: document.getElementById('minYr').value,
+      maxYr: document.getElementById('maxYr').value,
+      selectedTenure: window.selectedTenure,
+      incAmt: document.getElementById('incAmt').value,
+      incFreq: document.getElementById('incFreq').value,
+      deductions: window.deductions
+    };
+
+    const updated = [plan, ...cloudPlans];
+    try {
+      // { merge: true } ensures existing tours, profile & customVillages stay 100% untouched!
+      await setDoc(doc(db, "users", currentUser.uid), {
+        emiPlans: updated,
+        emiUpdatedAt: Date.now()
+      }, { merge: true });
+      badge.innerText = "● Cloud Synced";
+      alert("Saved to Firebase Cloud for " + plan.custName + "!");
+    } catch (e) {
+      console.error(e);
+      badge.innerText = "⚠️ Save Failed";
+      alert("Cloud save error: " + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "☁️ Save to Cloud";
+    }
+  };
+
+  window.deleteCloudPlan = async function(id) {
+    if (!currentUser) return;
+    if (!confirm("Delete this saved plan from cloud?")) return;
+    const updated = cloudPlans.filter(x => x.id !== id);
+    await setDoc(doc(db, "users", currentUser.uid), {
+      emiPlans: updated,
+      emiUpdatedAt: Date.now()
+    }, { merge: true });
+  };
+
+  window.loadCloudPlan = function(id) {
+    const p = cloudPlans.find(x => x.id === id);
+    if (!p) return;
+    document.getElementById('custName').value = p.custName || '';
+    document.getElementById('loanScheme').value = p.loanScheme || '';
+    document.getElementById('custRef').value = p.custRef || '';
+    document.getElementById('loanAmt').value = p.loanAmt;
+    document.getElementById('roi').value = p.roi;
+    document.getElementById('minYr').value = p.minYr;
+    document.getElementById('maxYr').value = p.maxYr;
+    window.selectedTenure = p.selectedTenure;
+    document.getElementById('incAmt').value = p.incAmt;
+    document.getElementById('incFreq').value = p.incFreq;
+    window.deductions = p.deductions || [];
+    window.renderDeductions();
+    window.recalcAll();
+    window.updatePrintMeta();
+    document.querySelectorAll('.tab-btn')[0].click();
+  };
+
+  window.exportBackup = function() {
+    const blob = new Blob([JSON.stringify(cloudPlans, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'MPGB_Cloud_EMI_Plans.json';
+    a.click();
+  };
+
+  function renderSaved() {
+    document.getElementById('savedCount').innerText = cloudPlans.length;
+    const list = document.getElementById('savedList');
+    if (!cloudPlans.length) {
+      list.innerHTML = '<p style="font-size:13px; color:var(--muted);">No cloud plans saved yet. Tap "☁️ Save to Cloud" below to sync across all devices.</p>';
+      return;
+    }
+    list.innerHTML = cloudPlans.map(p => `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:10px; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:8px; gap:8px;">
+        <div>
+          <strong>${p.custName}</strong> <span style="font-size:12px; color:var(--primary);">(${p.loanScheme})</span>
+          <div style="font-size:12px; color:var(--muted);">₹${Number(p.loanAmt).toLocaleString('en-IN')} @ ${p.roi}% | ${p.selectedTenure} Yrs | ${p.date}</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-primary btn-sm" onclick="loadCloudPlan(${p.id})">Open</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteCloudPlan(${p.id})">Delete</button>
+        </div>
+      </div>
+    `).join('');
+  }
+</script>
+
 <script>
-  let selectedTenure = 5;
-  let deductions = [
+  window.selectedTenure = 5;
+  window.deductions = [
     { id: 1, type: 'monthly', label: 'Bike Loan EMI', amount: 2200, roi: 0 }
   ];
 
@@ -509,21 +675,21 @@
     btn.classList.add('active');
   }
 
-  function updatePrintMeta() {
+  window.updatePrintMeta = function() {
     const c = document.getElementById('custName').value || 'Walk-in Customer';
     const s = document.getElementById('loanScheme').value || 'Term Loan';
     const r = document.getElementById('custRef').value ? ` | Ref: ${document.getElementById('custRef').value}` : '';
     const d = new Date().toLocaleDateString('en-IN');
     document.getElementById('printMeta').innerText = `Customer: ${c} | Scheme: ${s}${r} | Date: ${d}`;
-  }
+  };
 
-  function recalcAll() {
+  window.recalcAll = function() {
     const P = parseFloat(document.getElementById('loanAmt').value) || 0;
     const roi = parseFloat(document.getElementById('roi').value) || 0;
     let minY = Math.max(1, parseInt(document.getElementById('minYr').value) || 2);
     let maxY = Math.min(30, Math.max(minY, parseInt(document.getElementById('maxYr').value) || 8));
 
-    if (selectedTenure < minY || selectedTenure > maxY) selectedTenure = minY;
+    if (window.selectedTenure < minY || window.selectedTenure > maxY) window.selectedTenure = minY;
 
     const tbody = document.getElementById('matrixBody');
     const amortSel = document.getElementById('amortYear');
@@ -538,8 +704,8 @@
       const h = calcEMI(P, roi, y, 2);
 
       const tr = document.createElement('tr');
-      if (y === selectedTenure) tr.classList.add('selected-row');
-      tr.onclick = () => { selectedTenure = y; recalcAll(); };
+      if (y === window.selectedTenure) tr.classList.add('selected-row');
+      tr.onclick = () => { window.selectedTenure = y; recalcAll(); };
       tr.innerHTML = `
         <td>${y} Yr${y > 1 ? 's' : ''}</td>
         <td><strong>${fmt(m.emi)}</strong><span class="sub-val">${y * 12} EMIs</span></td>
@@ -549,23 +715,23 @@
       `;
       tbody.appendChild(tr);
 
-      amortSel.innerHTML += `<option value="${y}" ${y === selectedTenure ? 'selected' : ''}>${y} Years</option>`;
-      propSel.innerHTML += `<option value="${y}" ${y === selectedTenure ? 'selected' : ''}>${y} Years (${fmt(m.emi)}/mo)</option>`;
+      amortSel.innerHTML += `<option value="${y}" ${y === window.selectedTenure ? 'selected' : ''}>${y} Years</option>`;
+      propSel.innerHTML += `<option value="${y}" ${y === window.selectedTenure ? 'selected' : ''}>${y} Years (${fmt(m.emi)}/mo)</option>`;
     }
 
     renderAmort();
     calcFOIR();
-  }
+  };
 
   function syncTenureFromFOIR() {
-    selectedTenure = parseInt(document.getElementById('propTenure').value) || selectedTenure;
+    window.selectedTenure = parseInt(document.getElementById('propTenure').value) || window.selectedTenure;
     recalcAll();
   }
 
   function renderAmort() {
     const P = parseFloat(document.getElementById('loanAmt').value) || 0;
     const roi = parseFloat(document.getElementById('roi').value) || 0;
-    const years = parseInt(document.getElementById('amortYear').value) || selectedTenure;
+    const years = parseInt(document.getElementById('amortYear').value) || window.selectedTenure;
     const freq = parseInt(document.getElementById('amortFreq').value) || 12;
     const view = document.getElementById('amortView').value;
 
@@ -616,29 +782,29 @@
       halfyearly: { label: '6-Monthly Loan EMI', amount: 0, roi: 0 },
       ccod: { label: 'CC / OD Limit', amount: 100000, roi: 10.5 }
     };
-    deductions.push({ id: Date.now(), type, ...defaults[type] });
+    window.deductions.push({ id: Date.now(), type, ...defaults[type] });
     renderDeductions();
     calcFOIR();
   }
 
   function removeDeduction(id) {
-    deductions = deductions.filter(d => d.id !== id);
+    window.deductions = window.deductions.filter(d => d.id !== id);
     renderDeductions();
     calcFOIR();
   }
 
   function updateDeduction(id, field, val) {
-    const item = deductions.find(d => d.id === id);
+    const item = window.deductions.find(d => d.id === id);
     if (item) {
       item[field] = field === 'label' ? val : (parseFloat(val) || 0);
       calcFOIR();
     }
   }
 
-  function renderDeductions() {
+  window.renderDeductions = function() {
     const box = document.getElementById('deductionList');
-    document.getElementById('noDedMsg').style.display = deductions.length ? 'none' : 'block';
-    box.innerHTML = deductions.map(d => {
+    document.getElementById('noDedMsg').style.display = window.deductions.length ? 'none' : 'block';
+    box.innerHTML = window.deductions.map(d => {
       const typeTag = d.type === 'monthly' ? 'Monthly EMI' : (d.type === 'halfyearly' ? '6-Monthly Inst.' : 'CC/OD Limit');
       const roiField = d.type === 'ccod'
         ? `<div><label>ROI (% p.a.)</label><input type="number" step="0.1" value="${d.roi}" oninput="updateDeduction(${d.id},'roi',this.value)"></div>`
@@ -651,7 +817,7 @@
         <button class="btn btn-danger btn-sm no-print" onclick="removeDeduction(${d.id})">✕</button>
       </div>`;
     }).join('');
-  }
+  };
 
   function calcFOIR() {
     const incRaw = parseFloat(document.getElementById('incAmt').value) || 0;
@@ -663,7 +829,7 @@
       `Equivalent Income: ${fmt(monthlyInc)} / month  |  ${fmt(annualInc)} / year`;
 
     let existingMonthly = 0;
-    deductions.forEach(d => {
+    window.deductions.forEach(d => {
       let m = 0;
       if (d.type === 'monthly') m = d.amount;
       else if (d.type === 'halfyearly') m = d.amount / 6;
@@ -680,11 +846,11 @@
 
     let propMonthly = 0;
     if (mode === 'auto_m') {
-      propMonthly = calcEMI(P, roi, selectedTenure, 12).emi;
+      propMonthly = calcEMI(P, roi, window.selectedTenure, 12).emi;
       manualInp.value = Math.round(propMonthly);
       manualInp.disabled = true;
     } else if (mode === 'auto_h') {
-      propMonthly = calcEMI(P, roi, selectedTenure, 2).emi / 6;
+      propMonthly = calcEMI(P, roi, window.selectedTenure, 2).emi / 6;
       manualInp.value = Math.round(propMonthly);
       manualInp.disabled = true;
     } else {
@@ -719,100 +885,14 @@
       `Max Permissible New EMI: ${fmt(max50)}/mo (at 50% FOIR)  |  ${fmt(max60)}/mo (at 60% FOIR)`;
   }
 
-  /* Local Save / Load (Isolated Key: mpgb_emi_plans_v1) */
-  function getPlans() {
-    try { return JSON.parse(localStorage.getItem('mpgb_emi_plans_v1') || '[]'); } catch { return []; }
-  }
-
-  function savePlan() {
-    const plans = getPlans();
-    const plan = {
-      id: Date.now(),
-      date: new Date().toLocaleDateString('en-IN'),
-      custName: document.getElementById('custName').value || 'Unnamed Customer',
-      loanScheme: document.getElementById('loanScheme').value || 'Loan',
-      custRef: document.getElementById('custRef').value || '',
-      loanAmt: document.getElementById('loanAmt').value,
-      roi: document.getElementById('roi').value,
-      minYr: document.getElementById('minYr').value,
-      maxYr: document.getElementById('maxYr').value,
-      selectedTenure,
-      incAmt: document.getElementById('incAmt').value,
-      incFreq: document.getElementById('incFreq').value,
-      deductions
-    };
-    plans.unshift(plan);
-    localStorage.setItem('mpgb_emi_plans_v1', JSON.stringify(plans));
-    renderSaved();
-    alert('Plan saved for ' + plan.custName + '!');
-  }
-
-  function loadPlan(id) {
-    const p = getPlans().find(x => x.id === id);
-    if (!p) return;
-    document.getElementById('custName').value = p.custName;
-    document.getElementById('loanScheme').value = p.loanScheme;
-    document.getElementById('custRef').value = p.custRef;
-    document.getElementById('loanAmt').value = p.loanAmt;
-    document.getElementById('roi').value = p.roi;
-    document.getElementById('minYr').value = p.minYr;
-    document.getElementById('maxYr').value = p.maxYr;
-    selectedTenure = p.selectedTenure;
-    document.getElementById('incAmt').value = p.incAmt;
-    document.getElementById('incFreq').value = p.incFreq;
-    deductions = p.deductions || [];
-    renderDeductions();
-    recalcAll();
-    updatePrintMeta();
-    document.querySelectorAll('.tab-btn')[0].click();
-  }
-
-  function deletePlan(id) {
-    const plans = getPlans().filter(x => x.id !== id);
-    localStorage.setItem('mpgb_emi_plans_v1', JSON.stringify(plans));
-    renderSaved();
-  }
-
-  function renderSaved() {
-    const plans = getPlans();
-    document.getElementById('savedCount').innerText = plans.length;
-    const list = document.getElementById('savedList');
-    if (!plans.length) {
-      list.innerHTML = '<p style="font-size:13px; color:var(--muted);">No saved plans yet. Fill details and tap "Save Plan".</p>';
-      return;
-    }
-    list.innerHTML = plans.map(p => `
-      <div style="display:flex; justify-content:space-between; align-items:center; padding:10px; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:8px;">
-        <div>
-          <strong>${p.custName}</strong> <span style="font-size:12px; color:var(--primary);">(${p.loanScheme})</span>
-          <div style="font-size:12px; color:var(--muted);">Amount: ${fmt(p.loanAmt)} @ ${p.roi}% | ${p.selectedTenure} Yrs | ${p.date}</div>
-        </div>
-        <div style="display:flex; gap:6px;">
-          <button class="btn btn-primary btn-sm" onclick="loadPlan(${p.id})">Open</button>
-          <button class="btn btn-danger btn-sm" onclick="deletePlan(${p.id})">Delete</button>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function exportBackup() {
-    const blob = new Blob([localStorage.getItem('mpgb_emi_plans_v1') || '[]'], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'MPGB_EMI_Plans_Backup.json';
-    a.click();
-  }
-
   function printMode(cls) {
     document.body.className = cls;
     updatePrintMeta();
     window.print();
   }
 
-  // Init
   renderDeductions();
   recalcAll();
-  renderSaved();
   updatePrintMeta();
 </script>
 </body>
