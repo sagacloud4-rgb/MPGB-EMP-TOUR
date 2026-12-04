@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>EMI Calculator — MPGB Employee Portal</title>
+<style>
+  :root {
+    --primary: #0f4c81;
+    --primary-dark: #093256;
+    --accent: #e67e22;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --success: #15803d;
+    --warning: #b45309;
+    --danger: #b91c1c;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
+
+  /* Top App Switcher Header */
+  .top-nav {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #fff;
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .nav-row { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: auto; gap: 10px; }
+  .brand { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .brand span { background: var(--accent); padding: 2px 8px; border-radius: 6px; font-size: 11px; }
+  .nav-links { display: flex; gap: 8px; }
+  .nav-btn {
+    text-decoration: none;
+    color: #fff;
+    background: rgba(255,255,255,0.15);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+  }
+  .nav-btn.active { background: #fff; color: var(--primary); }
+
+  /* Sub Tabs */
+  .tabs {
+    display: flex;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 52px;
+    z-index: 90;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 110px;
+    padding: 12px 8px;
+    border: none;
+    background: none;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--muted);
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); background: #f8fafc; }
+
+  .container { max-width: 1100px; margin: 14px auto; padding: 0 12px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .card-title { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  @media (max-width: 700px) {
+    .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    background: #fff;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,76,129,0.1); }
+
+  .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .chip {
+    background: #e2e8f0;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .chip:hover { background: var(--primary); color: #fff; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: right; }
+  th { background: #f1f5f9; color: var(--primary-dark); font-weight: 700; padding: 10px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 9px 8px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: center; font-weight: 700; }
+  tr.selected-row { background: #eff6ff; outline: 2px solid var(--primary); }
+  tr:hover { background: #f8fafc; cursor: pointer; }
+
+  .sub-val { display: block; font-size: 11px; color: var(--muted); font-weight: 500; }
+
+  /* Buttons */
+  .btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+  .btn-danger { background: #fee2e2; color: var(--danger); }
+  .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+  /* Deductions & FOIR */
+  .ded-item {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 0.8fr auto;
+    gap: 8px;
+    align-items: end;
+    background: #f8fafc;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 8px;
+  }
+  @media (max-width: 700px) {
+    .ded-item { grid-template-columns: 1fr 1fr; }
+  }
+
+  .foir-box {
+    background: linear-gradient(135deg, #f8fafc, #eff6ff);
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .meter-bg { height: 12px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin: 10px 0; }
+  .meter-fill { height: 100%; width: 0%; transition: 0.3s; background: var(--success); }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  @media (max-width: 600px) { .stat-grid { grid-template-columns: 1fr; } }
+  .stat-card { background: #fff; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0; }
+  .stat-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .stat-num { font-size: 18px; font-weight: 800; color: var(--primary-dark); margin-top: 2px; }
+
+  /* Floating Action Bar */
+  .bottom-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    z-index: 95;
+  }
+
+  /* Print Styles */
+  .print-header { display: none; }
+  @media print {
+    body { background: #fff; padding: 0; font-size: 11px; }
+    .top-nav, .tabs, .bottom-bar, .no-print { display: none !important; }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+    .card { box-shadow: none; border: 1px solid #999; padding: 10px; margin-bottom: 10px; break-inside: avoid; }
+    .print-header {
+      display: block;
+      text-align: center;
+      border-bottom: 2px solid #000;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .print-header h2 { font-size: 16px; text-transform: uppercase; }
+    .print-header p { font-size: 11px; color: #333; }
+    body.print-amort #sec-matrix, body.print-amort #sec-foir, body.print-amort #sec-saved { display: none !important; }
+    body.print-amort #sec-amort { display: block !important; }
+    body.print-proposal #sec-amort, body.print-proposal #sec-saved { display: none !important; }
+    body.print-proposal #sec-matrix, body.print-proposal #sec-foir { display: block !important; }
+  }
+</style>
+</head>
+<body class="print-proposal">
+
+<!-- Top Switcher Bar -->
+<div class="top-nav">
+  <div class="nav-row">
+    <div class="brand">MPGB Portal <span>EMI Calculator</span></div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-btn">← TA Bill</a>
+      <button class="nav-btn active">EMI Calculator</button>
+    </div>
+  </div>
+</div>
+
+<!-- Print Only Official Header -->
+<div class="print-header">
+  <h2>Madhya Pradesh Gramin Bank — Loan & Repayment Sheet</h2>
+  <p id="printMeta">Branch: Deori (Raisen) | Date: <span id="printDate"></span></p>
+</div>
+
+<!-- Navigation Tabs -->
+<div class="tabs no-print">
+  <button class="tab-btn active" onclick="switchTab('matrix', this)">1. EMI Matrix</button>
+  <button class="tab-btn" onclick="switchTab('amort', this)">2. Amortisation</button>
+  <button class="tab-btn" onclick="switchTab('foir', this)">3. FOIR & NTHP</button>
+  <button class="tab-btn" onclick="switchTab('saved', this)">4. Saved Plans (<span id="savedCount">0</span>)</button>
+</div>
+
+<div class="container">
+
+  <!-- Quick Customer Strip (Optional, No Mandatory Hassle) -->
+  <div class="card" style="padding: 12px;">
+    <div class="grid-3">
+      <div>
+        <label>Customer Name (Optional)</label>
+        <input type="text" id="custName" placeholder="e.g. Ramesh Patel" oninput="updatePrintMeta()">
+      </div>
+      <div>
+        <label>Loan Scheme / Purpose</label>
+        <input type="text" id="loanScheme" placeholder="e.g. KCC / Housing / Mudra" oninput="updatePrintMeta()">
+      </div>
+      <div>
+        <label>Mobile / CIF (Optional)</label>
+        <input type="text" id="custRef" placeholder="e.g. 98260XXXXX" oninput="updatePrintMeta()">
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 1: EMI MATRIX -->
+  <div id="sec-matrix" class="section active">
+    <div class="card">
+      <div class="card-title">
+        <span>Loan Parameters</span>
+        <span id="syncBadge" style="font-size:11px; color:var(--success);">● Ready (Offline + Cloud)</span>
+      </div>
+      <div class="grid-4">
+        <div>
+          <label>Loan Amount (₹)</label>
+          <input type="number" id="loanAmt" value="500000" min="1000" step="1000" oninput="recalcAll()">
+        </div>
+        <div>
+          <label>Interest Rate (% p.a.)</label>
+          <input type="number" id="roi" value="9.5" min="0.1" max="40" step="0.05" oninput="recalcAll()">
+        </div>
+        <div>
+          <label>Min Years</label>
+          <input type="number" id="minYr" value="2" min="1" max="30" oninput="recalcAll()">
+        </div>
+        <div>
+          <label>Max Years</label>
+          <input type="number" id="maxYr" value="8" min="1" max="30" oninput="recalcAll()">
+        </div>
+      </div>
+      <div class="chip-row no-print">
+        <button class="chip" onclick="setRange(2,8)">Default (2–8 Yrs)</button>
+        <button class="chip" onclick="setRange(1,5)">Short (1–5 Yrs)</button>
+        <button class="chip" onclick="setRange(5,15)">Medium (5–15 Yrs)</button>
+        <button class="chip" onclick="setRange(5,30)">Home Loan (5–30 Yrs)</button>
+        <button class="chip" onclick="setAmt(300000)">₹3 Lakh</button>
+        <button class="chip" onclick="setAmt(500000)">₹5 Lakh</button>
+        <button class="chip" onclick="setAmt(1000000)">₹10 Lakh</button>
+        <button class="chip" onclick="setAmt(2500000)">₹25 Lakh</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Monthly & 6-Monthly EMI Comparison</span>
+        <span style="font-size:11px; color:var(--muted);">Tap row to select for FOIR & Amortisation</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tenure</th>
+              <th>Monthly EMI</th>
+              <th>Monthly Total Int.</th>
+              <th>6-Monthly EMI</th>
+              <th>6-M Total Int.</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: AMORTISATION SCHEDULE -->
+  <div id="sec-amort" class="section">
+    <div class="card">
+      <div class="card-title">
+        <span>Amortisation Schedule</span>
+        <button class="btn btn-outline btn-sm no-print" onclick="printMode('print-amort')">🖨️ Print Schedule</button>
+      </div>
+      <div class="grid-3 no-print" style="margin-bottom:12px;">
+        <div>
+          <label>Select Tenure (Years)</label>
+          <select id="amortYear" onchange="renderAmort()"></select>
+        </div>
+        <div>
+          <label>Repayment Frequency</label>
+          <select id="amortFreq" onchange="renderAmort()">
+            <option value="12">Monthly (12/yr)</option>
+            <option value="2">Six-Monthly (2/yr)</option>
+          </select>
+        </div>
+        <div>
+          <label>View Mode</label>
+          <select id="amortView" onchange="renderAmort()">
+            <option value="yearly">Year-wise Summary</option>
+            <option value="full">Every Instalment</option>
+          </select>
+        </div>
+      </div>
+      <div id="amortSummary" style="font-size:13px; font-weight:600; margin-bottom:10px; color:var(--primary-dark);"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th id="amortCol1">Year</th>
+              <th>Opening Bal.</th>
+              <th>Instalment</th>
+              <th>Principal</th>
+              <th>Interest</th>
+              <th>Closing Bal.</th>
+            </tr>
+          </thead>
+          <tbody id="amortBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: FOIR & REPAYMENT CALCULATOR -->
+  <div id="sec-foir" class="section">
+    <div class="card">
+      <div class="card-title">1. Customer Income</div>
+      <div class="grid-2">
+        <div>
+          <label>Gross / Net Income (₹)</label>
+          <input type="number" id="incAmt" value="45000" min="0" oninput="calcFOIR()">
+        </div>
+        <div>
+          <label>Income Frequency</label>
+          <select id="incFreq" onchange="calcFOIR()">
+            <option value="monthly">Monthly Income</option>
+            <option value="annual">Annual Income (Yearly)</option>
+          </select>
+        </div>
+      </div>
+      <div id="incNormalized" style="margin-top:8px; font-size:12px; color:var(--primary); font-weight:700;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>2. Existing Deductions / Liabilities</span>
+        <div class="no-print" style="display:flex; gap:6px;">
+          <button class="btn btn-outline btn-sm" onclick="addDeduction('monthly')">+ Monthly EMI</button>
+          <button class="btn btn-outline btn-sm" onclick="addDeduction('halfyearly')">+ 6-Monthly</button>
+          <button class="btn btn-outline btn-sm" onclick="addDeduction('ccod')">+ CC/OD Limit</button>
+        </div>
+      </div>
+      <div id="deductionList"></div>
+      <div id="noDedMsg" style="font-size:12px; color:var(--muted);">No existing loans added. Tap buttons above to add Bike EMI, 6-Monthly Car/KCC EMI, or CC/OD Limit.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">3. Proposed Loan EMI</div>
+      <div class="grid-3">
+        <div>
+          <label>Source Mode</label>
+          <select id="propMode" onchange="calcFOIR()">
+            <option value="auto_m">From Calculator (Monthly)</option>
+            <option value="auto_h">From Calculator (6-Monthly ÷ 6)</option>
+            <option value="manual">Manual Monthly EMI</option>
+          </select>
+        </div>
+        <div>
+          <label>Tenure (Years)</label>
+          <select id="propTenure" onchange="syncTenureFromFOIR()"></select>
+        </div>
+        <div>
+          <label>Proposed Monthly Burden (₹)</label>
+          <input type="number" id="propManualEmi" value="0" oninput="calcFOIR()">
+        </div>
+      </div>
+    </div>
+
+    <div class="foir-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:15px;">FOIR & Net Take Home Pay (NTHP)</strong>
+        <span id="foirBadge" style="padding:4px 10px; border-radius:20px; font-size:12px; font-weight:800; background:#dcfce7; color:#15803d;">0% FOIR</span>
+      </div>
+      <div class="meter-bg"><div class="meter-fill" id="foirBar"></div></div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Monthly Deductions</div>
+          <div class="stat-num" id="resTotalDed">₹0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Net Take Home Pay (Monthly)</div>
+          <div class="stat-num" id="resNthpM" style="color:var(--success);">₹0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Net Take Home Pay (Annual)</div>
+          <div class="stat-num" id="resNthpY">₹0</div>
+        </div>
+      </div>
+      <div id="maxEligNote" style="margin-top:10px; font-size:12px; color:var(--primary-dark); font-weight:600;"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: SAVED PLANS -->
+  <div id="sec-saved" class="section">
+    <div class="card">
+      <div class="card-title">
+        <span>Saved Customer Calculations</span>
+        <button class="btn btn-outline btn-sm" onclick="exportBackup()">⬇ Backup JSON</button>
+      </div>
+      <div id="savedList"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Sticky Bottom Bar -->
+<div class="bottom-bar no-print">
+  <button class="btn btn-primary" onclick="savePlan()">💾 Save Plan</button>
+  <button class="btn btn-accent" onclick="printMode('print-proposal')">🖨️ Print Proposal</button>
+  <button class="btn btn-outline" onclick="printMode('print-amort')">📄 Print Schedule</button>
+</div>
+
+<script>
+  let selectedTenure = 5;
+  let deductions = [
+    { id: 1, type: 'monthly', label: 'Bike Loan EMI', amount: 2200, roi: 0 }
+  ];
+
+  const fmt = (n) => '₹' + Math.round(n || 0).toLocaleString('en-IN');
+
+  function calcEMI(P, annualRate, years, freq) {
+    const n = years * freq;
+    const r = (annualRate / 100) / freq;
+    if (P <= 0 || n <= 0) return { emi: 0, totalInt: 0, totalPay: 0 };
+    if (r === 0) {
+      const emi = P / n;
+      return { emi, totalInt: 0, totalPay: P };
+    }
+    const pow = Math.pow(1 + r, n);
+    const emi = (P * r * pow) / (pow - 1);
+    const totalPay = emi * n;
+    return { emi, totalInt: totalPay - P, totalPay };
+  }
+
+  function setRange(min, max) {
+    document.getElementById('minYr').value = min;
+    document.getElementById('maxYr').value = max;
+    recalcAll();
+  }
+
+  function setAmt(amt) {
+    document.getElementById('loanAmt').value = amt;
+    recalcAll();
+  }
+
+  function switchTab(name, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function updatePrintMeta() {
+    const c = document.getElementById('custName').value || 'Walk-in Customer';
+    const s = document.getElementById('loanScheme').value || 'Term Loan';
+    const r = document.getElementById('custRef').value ? ` | Ref: ${document.getElementById('custRef').value}` : '';
+    const d = new Date().toLocaleDateString('en-IN');
+    document.getElementById('printMeta').innerText = `Customer: ${c} | Scheme: ${s}${r} | Date: ${d}`;
+  }
+
+  function recalcAll() {
+    const P = parseFloat(document.getElementById('loanAmt').value) || 0;
+    const roi = parseFloat(document.getElementById('roi').value) || 0;
+    let minY = Math.max(1, parseInt(document.getElementById('minYr').value) || 2);
+    let maxY = Math.min(30, Math.max(minY, parseInt(document.getElementById('maxYr').value) || 8));
+
+    if (selectedTenure < minY || selectedTenure > maxY) selectedTenure = minY;
+
+    const tbody = document.getElementById('matrixBody');
+    const amortSel = document.getElementById('amortYear');
+    const propSel = document.getElementById('propTenure');
+
+    tbody.innerHTML = '';
+    amortSel.innerHTML = '';
+    propSel.innerHTML = '';
+
+    for (let y = minY; y <= maxY; y++) {
+      const m = calcEMI(P, roi, y, 12);
+      const h = calcEMI(P, roi, y, 2);
+
+      const tr = document.createElement('tr');
+      if (y === selectedTenure) tr.classList.add('selected-row');
+      tr.onclick = () => { selectedTenure = y; recalcAll(); };
+      tr.innerHTML = `
+        <td>${y} Yr${y > 1 ? 's' : ''}</td>
+        <td><strong>${fmt(m.emi)}</strong><span class="sub-val">${y * 12} EMIs</span></td>
+        <td>${fmt(m.totalInt)}</td>
+        <td><strong>${fmt(h.emi)}</strong><span class="sub-val">${y * 2} Inst.</span></td>
+        <td>${fmt(h.totalInt)}</td>
+      `;
+      tbody.appendChild(tr);
+
+      amortSel.innerHTML += `<option value="${y}" ${y === selectedTenure ? 'selected' : ''}>${y} Years</option>`;
+      propSel.innerHTML += `<option value="${y}" ${y === selectedTenure ? 'selected' : ''}>${y} Years (${fmt(m.emi)}/mo)</option>`;
+    }
+
+    renderAmort();
+    calcFOIR();
+  }
+
+  function syncTenureFromFOIR() {
+    selectedTenure = parseInt(document.getElementById('propTenure').value) || selectedTenure;
+    recalcAll();
+  }
+
+  function renderAmort() {
+    const P = parseFloat(document.getElementById('loanAmt').value) || 0;
+    const roi = parseFloat(document.getElementById('roi').value) || 0;
+    const years = parseInt(document.getElementById('amortYear').value) || selectedTenure;
+    const freq = parseInt(document.getElementById('amortFreq').value) || 12;
+    const view = document.getElementById('amortView').value;
+
+    const { emi, totalInt, totalPay } = calcEMI(P, roi, years, freq);
+    document.getElementById('amortSummary').innerText =
+      `${freq === 12 ? 'Monthly' : '6-Monthly'} EMI: ${fmt(emi)} | Total Interest: ${fmt(totalInt)} | Total Payable: ${fmt(totalPay)}`;
+
+    const tbody = document.getElementById('amortBody');
+    tbody.innerHTML = '';
+    document.getElementById('amortCol1').innerText = view === 'yearly' ? 'Year' : 'Inst #';
+
+    let bal = P;
+    const r = (roi / 100) / freq;
+    const totalN = years * freq;
+
+    if (view === 'full') {
+      for (let i = 1; i <= totalN; i++) {
+        const interest = bal * r;
+        const principal = Math.min(bal, emi - interest);
+        const close = Math.max(0, bal - principal);
+        tbody.innerHTML += `<tr>
+          <td>#${i}</td><td>${fmt(bal)}</td><td>${fmt(emi)}</td>
+          <td>${fmt(principal)}</td><td>${fmt(interest)}</td><td>${fmt(close)}</td>
+        </tr>`;
+        bal = close;
+      }
+    } else {
+      for (let y = 1; y <= years; y++) {
+        const openYr = bal;
+        let yrInst = 0, yrPrin = 0, yrInt = 0;
+        for (let k = 0; k < freq; k++) {
+          const interest = bal * r;
+          const principal = Math.min(bal, emi - interest);
+          bal = Math.max(0, bal - principal);
+          yrInst += emi; yrPrin += principal; yrInt += interest;
+        }
+        tbody.innerHTML += `<tr>
+          <td>Year ${y}</td><td>${fmt(openYr)}</td><td>${fmt(yrInst)}</td>
+          <td>${fmt(yrPrin)}</td><td>${fmt(yrInt)}</td><td>${fmt(bal)}</td>
+        </tr>`;
+      }
+    }
+  }
+
+  function addDeduction(type) {
+    const defaults = {
+      monthly: { label: 'Existing Loan EMI', amount: 0, roi: 0 },
+      halfyearly: { label: '6-Monthly Loan EMI', amount: 0, roi: 0 },
+      ccod: { label: 'CC / OD Limit', amount: 100000, roi: 10.5 }
+    };
+    deductions.push({ id: Date.now(), type, ...defaults[type] });
+    renderDeductions();
+    calcFOIR();
+  }
+
+  function removeDeduction(id) {
+    deductions = deductions.filter(d => d.id !== id);
+    renderDeductions();
+    calcFOIR();
+  }
+
+  function updateDeduction(id, field, val) {
+    const item = deductions.find(d => d.id === id);
+    if (item) {
+      item[field] = field === 'label' ? val : (parseFloat(val) || 0);
+      calcFOIR();
+    }
+  }
+
+  function renderDeductions() {
+    const box = document.getElementById('deductionList');
+    document.getElementById('noDedMsg').style.display = deductions.length ? 'none' : 'block';
+    box.innerHTML = deductions.map(d => {
+      const typeTag = d.type === 'monthly' ? 'Monthly EMI' : (d.type === 'halfyearly' ? '6-Monthly Inst.' : 'CC/OD Limit');
+      const roiField = d.type === 'ccod'
+        ? `<div><label>ROI (% p.a.)</label><input type="number" step="0.1" value="${d.roi}" oninput="updateDeduction(${d.id},'roi',this.value)"></div>`
+        : `<div><label>Type</label><input type="text" value="${typeTag}" disabled style="background:#e2e8f0;"></div>`;
+      return `<div class="ded-item">
+        <div><label>Particulars</label><input type="text" value="${d.label}" oninput="updateDeduction(${d.id},'label',this.value)"></div>
+        <div><label>${d.type === 'ccod' ? 'Sanctioned Limit (₹)' : 'Instalment (₹)'}</label><input type="number" value="${d.amount}" oninput="updateDeduction(${d.id},'amount',this.value)"></div>
+        ${roiField}
+        <div><label>Monthly Burden</label><input type="text" id="burd_${d.id}" disabled style="background:#eff6ff; color:#0f4c81;"></div>
+        <button class="btn btn-danger btn-sm no-print" onclick="removeDeduction(${d.id})">✕</button>
+      </div>`;
+    }).join('');
+  }
+
+  function calcFOIR() {
+    const incRaw = parseFloat(document.getElementById('incAmt').value) || 0;
+    const incFreq = document.getElementById('incFreq').value;
+    const monthlyInc = incFreq === 'monthly' ? incRaw : (incRaw / 12);
+    const annualInc = incFreq === 'annual' ? incRaw : (incRaw * 12);
+
+    document.getElementById('incNormalized').innerText =
+      `Equivalent Income: ${fmt(monthlyInc)} / month  |  ${fmt(annualInc)} / year`;
+
+    let existingMonthly = 0;
+    deductions.forEach(d => {
+      let m = 0;
+      if (d.type === 'monthly') m = d.amount;
+      else if (d.type === 'halfyearly') m = d.amount / 6;
+      else if (d.type === 'ccod') m = (d.amount * (d.roi / 100)) / 12;
+      existingMonthly += m;
+      const el = document.getElementById('burd_' + d.id);
+      if (el) el.value = fmt(m) + '/mo';
+    });
+
+    const P = parseFloat(document.getElementById('loanAmt').value) || 0;
+    const roi = parseFloat(document.getElementById('roi').value) || 0;
+    const mode = document.getElementById('propMode').value;
+    const manualInp = document.getElementById('propManualEmi');
+
+    let propMonthly = 0;
+    if (mode === 'auto_m') {
+      propMonthly = calcEMI(P, roi, selectedTenure, 12).emi;
+      manualInp.value = Math.round(propMonthly);
+      manualInp.disabled = true;
+    } else if (mode === 'auto_h') {
+      propMonthly = calcEMI(P, roi, selectedTenure, 2).emi / 6;
+      manualInp.value = Math.round(propMonthly);
+      manualInp.disabled = true;
+    } else {
+      manualInp.disabled = false;
+      propMonthly = parseFloat(manualInp.value) || 0;
+    }
+
+    const totalDed = existingMonthly + propMonthly;
+    const nthpM = Math.max(0, monthlyInc - totalDed);
+    const foir = monthlyInc > 0 ? (totalDed / monthlyInc) * 100 : 0;
+
+    document.getElementById('resTotalDed').innerText = fmt(totalDed);
+    document.getElementById('resNthpM').innerText = fmt(nthpM);
+    document.getElementById('resNthpY').innerText = fmt(nthpM * 12);
+
+    const badge = document.getElementById('foirBadge');
+    const bar = document.getElementById('foirBar');
+    badge.innerText = foir.toFixed(1) + '% FOIR';
+    bar.style.width = Math.min(100, foir) + '%';
+
+    if (foir <= 50) {
+      badge.style.background = '#dcfce7'; badge.style.color = '#15803d'; bar.style.background = '#15803d';
+    } else if (foir <= 65) {
+      badge.style.background = '#fef3c7'; badge.style.color = '#b45309'; bar.style.background = '#b45309';
+    } else {
+      badge.style.background = '#fee2e2'; badge.style.color = '#b91c1c'; bar.style.background = '#b91c1c';
+    }
+
+    const max50 = Math.max(0, (monthlyInc * 0.50) - existingMonthly);
+    const max60 = Math.max(0, (monthlyInc * 0.60) - existingMonthly);
+    document.getElementById('maxEligNote').innerText =
+      `Max Permissible New EMI: ${fmt(max50)}/mo (at 50% FOIR)  |  ${fmt(max60)}/mo (at 60% FOIR)`;
+  }
+
+  /* Local Save / Load (Isolated Key: mpgb_emi_plans_v1) */
+  function getPlans() {
+    try { return JSON.parse(localStorage.getItem('mpgb_emi_plans_v1') || '[]'); } catch { return []; }
+  }
+
+  function savePlan() {
+    const plans = getPlans();
+    const plan = {
+      id: Date.now(),
+      date: new Date().toLocaleDateString('en-IN'),
+      custName: document.getElementById('custName').value || 'Unnamed Customer',
+      loanScheme: document.getElementById('loanScheme').value || 'Loan',
+      custRef: document.getElementById('custRef').value || '',
+      loanAmt: document.getElementById('loanAmt').value,
+      roi: document.getElementById('roi').value,
+      minYr: document.getElementById('minYr').value,
+      maxYr: document.getElementById('maxYr').value,
+      selectedTenure,
+      incAmt: document.getElementById('incAmt').value,
+      incFreq: document.getElementById('incFreq').value,
+      deductions
+    };
+    plans.unshift(plan);
+    localStorage.setItem('mpgb_emi_plans_v1', JSON.stringify(plans));
+    renderSaved();
+    alert('Plan saved for ' + plan.custName + '!');
+  }
+
+  function loadPlan(id) {
+    const p = getPlans().find(x => x.id === id);
+    if (!p) return;
+    document.getElementById('custName').value = p.custName;
+    document.getElementById('loanScheme').value = p.loanScheme;
+    document.getElementById('custRef').value = p.custRef;
+    document.getElementById('loanAmt').value = p.loanAmt;
+    document.getElementById('roi').value = p.roi;
+    document.getElementById('minYr').value = p.minYr;
+    document.getElementById('maxYr').value = p.maxYr;
+    selectedTenure = p.selectedTenure;
+    document.getElementById('incAmt').value = p.incAmt;
+    document.getElementById('incFreq').value = p.incFreq;
+    deductions = p.deductions || [];
+    renderDeductions();
+    recalcAll();
+    updatePrintMeta();
+    document.querySelectorAll('.tab-btn')[0].click();
+  }
+
+  function deletePlan(id) {
+    const plans = getPlans().filter(x => x.id !== id);
+    localStorage.setItem('mpgb_emi_plans_v1', JSON.stringify(plans));
+    renderSaved();
+  }
+
+  function renderSaved() {
+    const plans = getPlans();
+    document.getElementById('savedCount').innerText = plans.length;
+    const list = document.getElementById('savedList');
+    if (!plans.length) {
+      list.innerHTML = '<p style="font-size:13px; color:var(--muted);">No saved plans yet. Fill details and tap "Save Plan".</p>';
+      return;
+    }
+    list.innerHTML = plans.map(p => `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:10px; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:8px;">
+        <div>
+          <strong>${p.custName}</strong> <span style="font-size:12px; color:var(--primary);">(${p.loanScheme})</span>
+          <div style="font-size:12px; color:var(--muted);">Amount: ${fmt(p.loanAmt)} @ ${p.roi}% | ${p.selectedTenure} Yrs | ${p.date}</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-primary btn-sm" onclick="loadPlan(${p.id})">Open</button>
+          <button class="btn btn-danger btn-sm" onclick="deletePlan(${p.id})">Delete</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function exportBackup() {
+    const blob = new Blob([localStorage.getItem('mpgb_emi_plans_v1') || '[]'], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'MPGB_EMI_Plans_Backup.json';
+    a.click();
+  }
+
+  function printMode(cls) {
+    document.body.className = cls;
+    updatePrintMeta();
+    window.print();
+  }
+
+  // Init
+  renderDeductions();
+  recalcAll();
+  renderSaved();
+  updatePrintMeta();
+</script>
+</body>
+</html>
