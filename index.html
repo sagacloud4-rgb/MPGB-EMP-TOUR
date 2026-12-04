@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>MPGB TA Bill — Executive Portal</title>
+  <title>MPGB Employee Portal — Executive Suite</title>
 
   <!-- PWA & Home Screen Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="MPGB TA Bill" />
+  <meta name="apple-mobile-web-app-title" content="MPGB Portal" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#0B1F3A" />
 
   <!-- Custom SVG App Icon -->
-  <link id="pwa-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230B1F3A'/%3E%3Cstop offset='100%25' stop-color='%231D4ED8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Crect x='14' y='14' width='152' height='152' rx='30' fill='none' stroke='%23F59E0B' stroke-opacity='0.4' stroke-width='3'/%3E%3Cpolygon points='90,34 136,58 44,58' fill='%23F59E0B'/%3E%3Crect x='54' y='64' width='12' height='42' rx='3' fill='%23FFFFFF'/%3E%3Crect x='84' y='64' width='12' height='42' rx='3' fill='%23FFFFFF'/%3E%3Crect x='114' y='64' width='12' height='42' rx='3' fill='%23FFFFFF'/%3E%3Crect x='44' y='110' width='92' height='9' rx='4' fill='%23F59E0B'/%3E%3Crect x='56' y='128' width='68' height='28' rx='10' fill='%232563EB'/%3E%3Ctext x='90' y='148' font-family='sans-serif' font-size='18' font-weight='800' fill='%23FFFFFF' text-anchor='middle'%3ETA%3C/text%3E%3C/svg%3E" />
+  <link id="pwa-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230B1F3A'/%3E%3Cstop offset='100%25' stop-color='%231D4ED8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Crect x='14' y='14' width='152' height='152' rx='30' fill='none' stroke='%23F59E0B' stroke-opacity='0.4' stroke-width='3'/%3E%3Cpolygon points='90,34 136,58 44,58' fill='%23F59E0B'/%3E%3Crect x='54' y='64' width='12' height='42' rx='3' fill='%23FFFFFF'/%3E%3Crect x='84' y='64' width='12' height='42' rx='3' fill='%23FFFFFF'/%3E%3Crect x='114' y='64' width='12' height='42' rx='3' fill='%23FFFFFF'/%3E%3Crect x='44' y='110' width='92' height='9' rx='4' fill='%23F59E0B'/%3E%3Crect x='56' y='128' width='68' height='28' rx='10' fill='%232563EB'/%3E%3Ctext x='90' y='148' font-family='sans-serif' font-size='16' font-weight='800' fill='%23FFFFFF' text-anchor='middle'%3EMPGB%3C/text%3E%3C/svg%3E" />
 
   <style>
     /* ==================== 1. EXECUTIVE FINTECH DESIGN TOKENS ==================== */
@@ -62,6 +62,8 @@
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
     }
+
+    body.on-launcher { padding-bottom: 32px; }
 
     .hidden { display: none !important; }
     button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
@@ -301,7 +303,6 @@
       align-items: center;
     }
 
-    /* Gate Screen Status Indicator */
     .pulse-ring {
       width: 12px;
       height: 12px;
@@ -334,10 +335,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer; }
     .brand-squircle {
       width: 38px;
       height: 38px;
@@ -352,7 +353,15 @@
     }
 
     .brand-text { min-width: 0; }
-    .brand-title { font-size: 15.5px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.2px; }
+    .brand-title { font-size: 15.5px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.2px; display: flex; align-items: center; gap: 6px; }
+    .brand-module-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.22);
+      color: #FCD34D;
+    }
     .brand-sub {
       font-size: 11.5px;
       color: #93C5FD;
@@ -404,7 +413,21 @@
       justify-content: center;
     }
 
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .header-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+
+    .apps-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .apps-home-btn:hover { background: rgba(255, 255, 255, 0.24); }
 
     .sync-pill {
       display: flex;
@@ -445,7 +468,7 @@
       left: 0;
       right: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-top: 1px solid rgba(15, 23, 42, 0.08);
@@ -455,7 +478,6 @@
       height: calc(64px + env(safe-area-inset-bottom, 0px));
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
-    .mobile-nav.admin-grid { grid-template-columns: repeat(5, 1fr); }
 
     .nav-btn-mobile {
       display: flex;
@@ -464,7 +486,7 @@
       justify-content: center;
       gap: 4px;
       color: var(--text-muted);
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 700;
       position: relative;
     }
@@ -495,10 +517,107 @@
       justify-content: center;
     }
 
-    /* ==================== 5. DASHBOARD HERO & TOUR CARDS ==================== */
+    /* ==================== 5. EXECUTIVE APP LAUNCHER GRID (HOME) ==================== */
     .main-container { max-width: 1080px; margin: 0 auto; padding: 16px 14px; }
-    .narrow-wrap { max-width: 700px; margin: 0 auto; }
+    .narrow-wrap { max-width: 720px; margin: 0 auto; }
 
+    .launcher-banner {
+      background: linear-gradient(135deg, #0B1F3A 0%, #132E54 60%, #1D4ED8 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(11, 31, 58, 0.24);
+    }
+    .launcher-banner::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, transparent 70%);
+      top: -70px;
+      right: -40px;
+      pointer-events: none;
+    }
+    .launcher-greet { font-size: 12px; font-weight: 700; color: #FCD34D; text-transform: uppercase; letter-spacing: 0.6px; }
+    .launcher-name { font-size: 22px; font-weight: 800; margin-top: 3px; font-family: var(--font-hindi), var(--font-ui); }
+    .launcher-meta { font-size: 12.5px; color: #BFDBFE; margin-top: 4px; }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 768px) {
+      .app-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    }
+
+    .app-tile {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 16px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 156px;
+      position: relative;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .app-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--blue-border);
+    }
+    .app-tile:active { transform: scale(0.98); }
+
+    .tile-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .tile-icon.navy { background: var(--blue-soft); color: var(--blue-600); }
+    .tile-icon.emerald { background: var(--emerald-soft); color: var(--emerald-text); }
+    .tile-icon.gold { background: var(--gold-soft); color: #B45309; }
+    .tile-icon.slate { background: var(--surface-subtle); color: var(--text-secondary); }
+
+    .tile-title { font-size: 15.5px; font-weight: 800; color: var(--navy-900); line-height: 1.25; }
+    .tile-desc { font-size: 12px; color: var(--text-muted); margin-top: 4px; line-height: 1.35; }
+    .tile-stat {
+      margin-top: 12px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--blue-600);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tile-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #EF4444;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* ==================== 6. DASHBOARD HERO & TOUR CARDS ==================== */
     .month-bar {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -662,13 +781,13 @@
       border: 1px dashed var(--border-strong);
       border-radius: 20px;
       text-align: center;
-      padding: 36px 20px;
+      padding: 32px 20px;
       color: var(--text-muted);
     }
     .empty-state strong { color: var(--navy-900); font-size: 15px; display: block; margin-bottom: 6px; }
-    .empty-state p { font-size: 13px; margin-bottom: 16px; }
+    .empty-state p { font-size: 13px; margin-bottom: 14px; }
 
-    /* ==================== 6. CARDS, FORMS & BUTTONS ==================== */
+    /* ==================== 7. CARDS, FORMS & BUTTONS ==================== */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -678,7 +797,7 @@
       margin-bottom: 15px;
     }
     .card-header {
-      padding: 16px 18px 13px;
+      padding: 15px 18px 12px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -700,7 +819,7 @@
       border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text);
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
@@ -710,9 +829,10 @@
       border-color: var(--blue-500);
       box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.14);
     }
-    .form-textarea { resize: vertical; min-height: 78px; line-height: 1.5; font-family: var(--font-hindi), var(--font-ui); }
+    .form-textarea { resize: vertical; min-height: 78px; line-height: 1.5; font-family: var(--font-hindi), var(--font-ui); font-weight: 500; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .grid-2-fixed { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-time { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .inset-group {
@@ -729,9 +849,10 @@
       margin-bottom: 10px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 7px;
+      flex-wrap: wrap;
     }
-    .inset-title svg { color: var(--blue-600); }
 
     .btn {
       display: inline-flex;
@@ -762,7 +883,90 @@
     .btn-sm { padding: 8px 13px; font-size: 12.5px; border-radius: 10px; }
     .btn-xs { padding: 6px 10px; font-size: 11.5px; border-radius: 9px; }
 
-    /* ==================== 7. VILLAGE PICKER, PURPOSE BUILDER & ADMIN ==================== */
+    /* ==================== 8. CLEAN SPACIOUS EMI CALCULATOR STYLES ==================== */
+    .emi-table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .emi-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: right;
+    }
+    .emi-table th {
+      background: var(--surface-subtle);
+      color: var(--navy-900);
+      font-weight: 800;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      padding: 11px 10px;
+      border-bottom: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+    .emi-table td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .emi-table th:first-child, .emi-table td:first-child {
+      text-align: center;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+    .emi-table tbody tr { cursor: pointer; transition: background 0.12s; }
+    .emi-table tbody tr:hover { background: var(--surface-subtle); }
+    .emi-table tbody tr.selected-row {
+      background: var(--blue-soft);
+      box-shadow: inset 3px 0 0 var(--blue-600);
+    }
+    .emi-sub { display: block; font-size: 11px; color: var(--text-muted); font-weight: 500; margin-top: 1px; }
+
+    .ded-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .ded-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .ded-burden-tag {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue-600);
+      background: var(--blue-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .foir-meter-wrap {
+      height: 11px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 14px;
+    }
+    .foir-meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: #34D399;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    .emi-print-only { display: none; }
+
+    /* ==================== 9. VILLAGE PICKER, PURPOSE BUILDER & ADMIN ==================== */
     .village-wrap { position: relative; }
     .selected-villages-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; min-height: 24px; }
     .v-chip {
@@ -838,11 +1042,11 @@
       flex-wrap: wrap;
     }
 
-    .segmented-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .segmented-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .p-tab {
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       background: var(--surface);
       border: 1px solid var(--border-strong);
@@ -888,10 +1092,9 @@
     .calc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .calc-cell { background: rgba(255, 255, 255, 0.12); border-radius: 11px; padding: 9px 6px; text-align: center; }
     .calc-cell-lbl { font-size: 10px; color: #BFDBFE; font-weight: 600; text-transform: uppercase; }
-    .calc-cell-val { font-size: 16px; font-weight: 800; margin-top: 2px; }
+    .calc-cell-val { font-size: 15.5px; font-weight: 800; margin-top: 2px; }
     .calc-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.16); }
 
-    /* Admin Item Cards */
     .admin-item {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -932,7 +1135,7 @@
     }
     .cv-chip button { color: var(--blue-600); font-size: 15px; font-weight: 700; line-height: 1; }
 
-    /* ==================== 8. OFFICIAL 2-PAGE A4 LANDSCAPE PRINT SHEET ==================== */
+    /* ==================== 10. OFFICIAL 2-PAGE A4 LANDSCAPE PRINT SHEET ==================== */
     #print-area-wrapper { overflow-x: auto; padding-bottom: 18px; }
     .official-sheet {
       background: #FFFFFF;
@@ -972,7 +1175,7 @@
     .page-2-section { margin-top: 34px; padding-top: 26px; border-top: 2px dashed #CBD5E1; }
     .sig-flex-2 { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 64px; padding: 0 20px; font-size: 12px; }
 
-    /* ==================== 9. RESPONSIVE BREAKPOINTS ==================== */
+    /* ==================== 11. RESPONSIVE BREAKPOINTS ==================== */
     @media (min-width: 640px) {
       .grid-2 { grid-template-columns: 1fr 1fr; }
       .hero-metrics { grid-template-columns: repeat(4, 1fr); }
@@ -984,12 +1187,11 @@
     @media (min-width: 768px) {
       body { padding-bottom: 32px; }
       .desktop-nav { display: flex; }
-      .mobile-nav { display: none; }
+      .mobile-nav { display: none !important; }
     }
 
-    /* ==================== 10. STRICT PRINT MEDIA RULES ==================== */
+    /* ==================== 12. STRICT PRINT MEDIA RULES ==================== */
     @media print {
-      @page { size: A4 landscape; margin: 8mm; }
       body {
         background: #FFFFFF !important;
         padding: 0 !important;
@@ -999,8 +1201,12 @@
       }
       .no-print { display: none !important; }
       .main-container { max-width: none !important; padding: 0 !important; margin: 0 !important; }
-      #print-area-wrapper { overflow: visible !important; padding: 0 !important; }
-      .official-sheet {
+      .narrow-wrap { max-width: none !important; }
+
+      /* TA Bill Print Mode (A4 Landscape) */
+      body.print-ta #module-launcher, body.print-ta #module-emi, body.print-ta #module-admin, body.print-ta #module-profile { display: none !important; }
+      body.print-ta #print-area-wrapper { overflow: visible !important; padding: 0 !important; }
+      body.print-ta .official-sheet {
         border: none !important;
         box-shadow: none !important;
         border-radius: 0 !important;
@@ -1008,17 +1214,30 @@
         min-width: 0 !important;
         width: 100% !important;
       }
-      .page-2-section {
+      body.print-ta .page-2-section {
         page-break-before: always !important;
         break-before: page !important;
         margin-top: 0 !important;
         padding-top: 0 !important;
         border-top: none !important;
       }
+
+      /* EMI Proposal & Amortisation Print Mode (A4 Portrait) */
+      body.print-emi-proposal #module-launcher, body.print-emi-proposal #module-ta, body.print-emi-proposal #module-admin, body.print-emi-proposal #module-profile { display: none !important; }
+      body.print-emi-proposal #module-emi { display: block !important; }
+      body.print-emi-proposal #emi-pane-matrix, body.print-emi-proposal #emi-pane-foir { display: block !important; }
+      body.print-emi-proposal #emi-pane-amort, body.print-emi-proposal #emi-pane-saved { display: none !important; }
+      body.print-emi-proposal .emi-print-only { display: block !important; border-bottom: 2px solid #0B1F3A; padding-bottom: 8px; margin-bottom: 12px; text-align: center; }
+
+      body.print-emi-amort #module-launcher, body.print-emi-amort #module-ta, body.print-emi-amort #module-admin, body.print-emi-amort #module-profile { display: none !important; }
+      body.print-emi-amort #module-emi { display: block !important; }
+      body.print-emi-amort #emi-pane-amort { display: block !important; }
+      body.print-emi-amort #emi-pane-matrix, body.print-emi-amort #emi-pane-foir, body.print-emi-amort #emi-pane-saved { display: none !important; }
+      body.print-emi-amort .emi-print-only { display: block !important; border-bottom: 2px solid #0B1F3A; padding-bottom: 8px; margin-bottom: 12px; text-align: center; }
     }
   </style>
 </head>
-<body>
+<body class="print-ta on-launcher">
 
   <!-- ==================== TOASTS ==================== -->
   <div id="toast-container" class="no-print"></div>
@@ -1036,7 +1255,7 @@
     </div>
   </div>
 
-  <!-- ==================== DIRECT FIREBASE REGISTRATION / REQUEST ACCESS MODAL ==================== -->
+  <!-- ==================== DIRECT FIREBASE REGISTRATION MODAL ==================== -->
   <div id="register-modal" class="no-print modal-backdrop hidden">
     <div class="modal-sheet">
       <div class="sheet-handle"></div>
@@ -1109,7 +1328,7 @@
     </div>
   </div>
 
-  <!-- ==================== COMPACT ABOUT & DIRECT FIREBASE FEEDBACK MODAL ==================== -->
+  <!-- ==================== ABOUT & FEEDBACK MODAL ==================== -->
   <div id="about-modal" class="no-print modal-backdrop hidden">
     <div class="modal-sheet">
       <div class="sheet-handle"></div>
@@ -1123,27 +1342,25 @@
         <button type="button" class="p-tab" id="ab-tab-fb" onclick="switchAboutTab('feedback')">Send Feedback</button>
       </div>
 
-      <!-- About Pane -->
       <div id="ab-pane-about">
         <div style="background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px;">
           <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
             <div style="width: 44px; height: 44px; border-radius: 13px; background: var(--navy-900); color: var(--gold); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px;">SG</div>
             <div>
               <div style="font-size: 15px; font-weight: 800; color: var(--navy-900);">Sagar Gour (SG6188)</div>
-              <div style="font-size: 12px; color: var(--text-secondary);">Built for MPGB Staff • Powered by Firebase Cloud Sync</div>
+              <div style="font-size: 12px; color: var(--text-secondary);">Built for MPGB Staff • Unified Executive Suite</div>
             </div>
           </div>
           <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.55;">
-            Designed to simplify daily field visit logging, automatic DA &amp; fare computation, and official 2-page Regional Office TA Bill &amp; प्रवास पंजी PDF generation.
+            All-in-one employee workspace featuring TA Bill &amp; प्रवास पंजी PDF generator, EMI &amp; FOIR Credit Calculator, and real-time Firebase Cloud Sync.
           </p>
         </div>
         <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-muted); padding: 4px 2px;">
-          <span>Version: <strong style="color: var(--navy-900);">v3.5 Admin PWA</strong></span>
-          <span>Privacy: <strong style="color: var(--emerald-text);">Encrypted &amp; Isolated Cloud</strong></span>
+          <span>Version: <strong style="color: var(--navy-900);">v4.0 Unified Suite</strong></span>
+          <span>Privacy: <strong style="color: var(--emerald-text);">Isolated Cloud Sync</strong></span>
         </div>
       </div>
 
-      <!-- Feedback Pane (Direct Firestore) -->
       <div id="ab-pane-feedback" class="hidden">
         <div id="fb-login-note" class="info-banner hidden">
           Please sign in to submit feedback directly to the Admin Panel.
@@ -1180,7 +1397,7 @@
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
       </div>
       <h1>मध्य प्रदेश ग्रामीण बैंक</h1>
-      <p>TA Bill &amp; प्रवास पंजी — Executive Employee Portal</p>
+      <p>MPGB Employee Portal — Unified Workspace</p>
     </div>
 
     <div class="login-card-wrap">
@@ -1217,7 +1434,7 @@
       </div>
 
       <div class="login-footer">
-        MPGB TA Portal &bull; Built for MPGB Staff &bull;
+        MPGB Employee Portal &bull; Built for MPGB Staff &bull;
         <button type="button" onclick="openAboutFromLogin()">About Developer</button>
       </div>
     </div>
@@ -1226,7 +1443,7 @@
   <!-- ==================== REAL-TIME APPROVAL PENDING / DENIED GATE ==================== -->
   <div id="gate-screen" class="no-print hidden">
     <div class="login-hero">
-      <div class="login-emblem" id="gate-icon">
+      <div class="login-emblem">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       </div>
       <h1 id="gate-title">Approval Pending</h1>
@@ -1255,51 +1472,50 @@
     </div>
   </div>
 
-  <!-- ==================== MAIN APPLICATION SHELL ==================== -->
+  <!-- ==================== MAIN UNIFIED APPLICATION SHELL ==================== -->
   <div id="app-shell" class="hidden">
 
     <!-- ROYAL NAVY TOP APP BAR -->
     <header class="app-header no-print">
       <div class="header-inner">
-        <div class="brand">
+        <div class="brand" onclick="openModule('launcher')" title="Back to Home Apps">
           <div class="brand-squircle">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
           </div>
           <div class="brand-text">
-            <div class="brand-title">MPGB TA Portal</div>
+            <div class="brand-title">
+              <span>MPGB Portal</span>
+              <span id="header-module-pill" class="brand-module-tag">Apps</span>
+            </div>
             <div id="header-emp-info" class="brand-sub">सागर गौर • SG6188 • देवरी</div>
           </div>
         </div>
 
-        <nav class="desktop-nav">
-          <button data-tab="dashboard" class="nav-btn-desktop">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
-            <span>Dashboard</span>
-          </button>
-          <button data-tab="add" class="nav-btn-desktop">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
-            <span>New Entry</span>
-          </button>
-          <button data-tab="print" class="nav-btn-desktop">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
-            <span>PDF Bill</span>
-          </button>
-          <button data-tab="profile" class="nav-btn-desktop">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <span>Profile</span>
-          </button>
-          <button id="nav-admin-desktop" data-tab="admin" class="nav-btn-desktop hidden">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <span>Admin</span>
-            <span id="admin-badge-desktop" class="nav-badge hidden">0</span>
-          </button>
+        <!-- Contextual Desktop Sub-Nav (Changes based on active Module) -->
+        <nav id="desktop-nav-ta" class="desktop-nav hidden">
+          <button data-tab="dashboard" class="nav-btn-desktop active">Dashboard</button>
+          <button data-tab="add" class="nav-btn-desktop">New Entry</button>
+          <button data-tab="print" class="nav-btn-desktop">PDF Bill</button>
+        </nav>
+
+        <nav id="desktop-nav-emi" class="desktop-nav hidden">
+          <button data-emitab="matrix" class="nav-btn-desktop active">EMI Matrix</button>
+          <button data-emitab="foir" class="nav-btn-desktop">FOIR &amp; NTHP</button>
+          <button data-emitab="amort" class="nav-btn-desktop">Amortisation</button>
+          <button data-emitab="saved" class="nav-btn-desktop">Saved Plans</button>
         </nav>
 
         <div class="header-actions">
+          <button id="btn-back-launcher" class="apps-home-btn hidden" onclick="openModule('launcher')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+            <span>Apps</span>
+          </button>
+
           <div id="sync-badge" class="sync-pill">
             <span class="sync-dot"></span>
             <span id="sync-text" class="sync-label">Synced</span>
           </div>
+
           <button id="header-logout-btn" class="header-icon-btn" title="Sign Out">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
           </button>
@@ -1307,275 +1523,638 @@
       </div>
     </header>
 
-    <!-- MAIN CONTENT -->
+    <!-- MAIN CONTENT CONTAINER -->
     <main class="main-container">
 
-      <!-- ==================== TAB 1: DASHBOARD ==================== -->
-      <section id="tab-dashboard" class="no-print">
-        <div class="month-bar">
-          <div class="month-bar-label">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
-            <span>Bill Period</span>
-          </div>
-          <div class="filter-selects">
-            <select id="filter-month"></select>
-            <select id="filter-year"></select>
-          </div>
-        </div>
-
-        <div class="hero-card">
-          <div class="hero-top">
-            <span class="hero-tag">Total Claimable TA</span>
-            <span id="hero-month-pill" class="hero-month-pill">अगस्त 2026</span>
-          </div>
-          <div id="hero-total-amount" class="hero-amount">₹ 0</div>
-
-          <div class="hero-metrics">
-            <div class="hero-tile">
-              <div class="hero-tile-lbl">Tours</div>
-              <div id="kpi-tours" class="hero-tile-val">0</div>
-            </div>
-            <div class="hero-tile">
-              <div class="hero-tile-lbl">Total Distance</div>
-              <div id="kpi-km" class="hero-tile-val">0 km</div>
-            </div>
-            <div class="hero-tile">
-              <div class="hero-tile-lbl">Total Fare</div>
-              <div id="kpi-fare" class="hero-tile-val">₹0</div>
-            </div>
-            <div class="hero-tile">
-              <div class="hero-tile-lbl">Total DA</div>
-              <div id="kpi-da" class="hero-tile-val">₹0</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="quick-actions">
-          <button onclick="switchTab('add')" class="btn btn-primary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-            <span>Log New Tour</span>
-          </button>
-          <button onclick="switchTab('print')" class="btn btn-outline-navy">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
-            <span>Print / PDF Bill</span>
-          </button>
+      <!-- =====================================================================
+           MODULE 0: HOME APP LAUNCHER GRID (OPENS IMMEDIATELY ON LOGIN)
+           ===================================================================== -->
+      <div id="module-launcher" class="no-print narrow-wrap">
+        <div class="launcher-banner">
+          <div class="launcher-greet">Welcome Back • MPGB Workspace</div>
+          <div id="launcher-user-name" class="launcher-name">सागर गौर</div>
+          <div id="launcher-user-meta" class="launcher-meta">SG6188 • अधिकारी संवर्ग 1 • शाखा देवरी</div>
         </div>
 
         <div class="section-head">
-          <h2 class="section-title">Monthly Tour Log</h2>
-          <span id="entries-count-badge" class="count-pill">0 entries</span>
+          <h2 class="section-title">Select Application</h2>
+          <span class="count-pill">Single Sign-On</span>
         </div>
 
-        <div id="tour-list-container"></div>
-      </section>
-
-      <!-- ==================== TAB 2: NEW ENTRY ==================== -->
-      <section id="tab-add" class="no-print narrow-wrap hidden">
-        <div class="card">
-          <div class="card-header">
+        <div class="app-grid">
+          <!-- App 1: TA Bill & Pravas Panji -->
+          <button type="button" class="app-tile" onclick="openModule('ta')">
             <div>
-              <h2 id="form-title" class="card-title">Log New Field Tour</h2>
-              <p class="card-sub">Auto-calculates duration, DA &amp; transport fare in real time</p>
+              <div class="tile-icon navy">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+              </div>
+              <div class="tile-title">TA Bill &amp; प्रवास पंजी</div>
+              <div class="tile-desc">Daily field tours, DA/fare auto-calc &amp; 2-page A4 PDF</div>
             </div>
-            <button id="cancel-edit-btn" type="button" class="btn btn-secondary btn-sm hidden">Cancel Edit</button>
+            <div class="tile-stat">
+              <span id="tile-ta-stat">0 tours this month</span>
+              <span>Open →</span>
+            </div>
+          </button>
+
+          <!-- App 2: EMI & FOIR Calculator -->
+          <button type="button" class="app-tile" onclick="openModule('emi')">
+            <div>
+              <div class="tile-icon emerald">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+              </div>
+              <div class="tile-title">EMI Calculator</div>
+              <div class="tile-desc">Monthly &amp; 6-Monthly EMI, Amortisation &amp; FOIR/NTHP</div>
+            </div>
+            <div class="tile-stat" style="color: var(--emerald-text);">
+              <span id="tile-emi-stat">0 saved plans</span>
+              <span>Open →</span>
+            </div>
+          </button>
+
+          <!-- App 3: Profile & Settings -->
+          <button type="button" class="app-tile" onclick="openModule('profile')">
+            <div>
+              <div class="tile-icon slate">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div class="tile-title">Profile &amp; Backup</div>
+              <div class="tile-desc">DA/km rates, custom villages, password &amp; JSON backup</div>
+            </div>
+            <div class="tile-stat" style="color: var(--text-secondary);">
+              <span>Settings</span>
+              <span>Open →</span>
+            </div>
+          </button>
+
+          <!-- App 4: Admin Control Center (Only visible for SG6188) -->
+          <button type="button" id="tile-admin" class="app-tile hidden" onclick="openModule('admin')">
+            <span id="tile-admin-badge" class="tile-badge hidden">0</span>
+            <div>
+              <div class="tile-icon gold">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div class="tile-title">Admin Center</div>
+              <div class="tile-desc">Approve staff access, password resets &amp; feedback</div>
+            </div>
+            <div class="tile-stat" style="color: #B45309;">
+              <span>SG6188 Control</span>
+              <span>Open →</span>
+            </div>
+          </button>
+        </div>
+
+        <button type="button" class="about-row-btn" onclick="openAboutFromApp()">
+          <div style="display: flex; align-items: center; gap: 11px;">
+            <div style="width: 34px; height: 34px; border-radius: 10px; background: var(--blue-soft); color: var(--blue-600); display: flex; align-items: center; justify-content: center;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            </div>
+            <div>
+              <div style="font-size: 13.5px; font-weight: 700; color: var(--navy-900);">About Developer &amp; Send Feedback</div>
+              <div style="font-size: 11.5px; color: var(--text-muted);">MPGB Portal v4.0 • More modules coming soon</div>
+            </div>
+          </div>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <!-- =====================================================================
+           MODULE 1: TA BILL & PRAVAS PANJI (100% ORIGINAL FUNCTIONALITY)
+           ===================================================================== -->
+      <div id="module-ta" class="hidden">
+        <!-- TAB 1: DASHBOARD -->
+        <section id="tab-dashboard" class="no-print">
+          <div class="month-bar">
+            <div class="month-bar-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+              <span>Bill Period</span>
+            </div>
+            <div class="filter-selects">
+              <select id="filter-month"></select>
+              <select id="filter-year"></select>
+            </div>
           </div>
 
-          <div class="card-body">
-            <form id="tour-form">
-              <input type="hidden" id="edit-tour-id" value="" />
+          <div class="hero-card">
+            <div class="hero-top">
+              <span class="hero-tag">Total Claimable TA</span>
+              <span id="hero-month-pill" class="hero-month-pill">अगस्त 2026</span>
+            </div>
+            <div id="hero-total-amount" class="hero-amount">₹ 0</div>
 
-              <div class="grid-2 form-group">
+            <div class="hero-metrics">
+              <div class="hero-tile">
+                <div class="hero-tile-lbl">Tours</div>
+                <div id="kpi-tours" class="hero-tile-val">0</div>
+              </div>
+              <div class="hero-tile">
+                <div class="hero-tile-lbl">Total Distance</div>
+                <div id="kpi-km" class="hero-tile-val">0 km</div>
+              </div>
+              <div class="hero-tile">
+                <div class="hero-tile-lbl">Total Fare</div>
+                <div id="kpi-fare" class="hero-tile-val">₹0</div>
+              </div>
+              <div class="hero-tile">
+                <div class="hero-tile-lbl">Total DA</div>
+                <div id="kpi-da" class="hero-tile-val">₹0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <button onclick="switchTab('add')" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              <span>Log New Tour</span>
+            </button>
+            <button onclick="switchTab('print')" class="btn btn-outline-navy">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+              <span>Print / PDF Bill</span>
+            </button>
+          </div>
+
+          <div class="section-head">
+            <h2 class="section-title">Monthly Tour Log</h2>
+            <span id="entries-count-badge" class="count-pill">0 entries</span>
+          </div>
+
+          <div id="tour-list-container"></div>
+        </section>
+
+        <!-- TAB 2: NEW ENTRY -->
+        <section id="tab-add" class="no-print narrow-wrap hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 id="form-title" class="card-title">Log New Field Tour</h2>
+                <p class="card-sub">Auto-calculates duration, DA &amp; transport fare in real time</p>
+              </div>
+              <button id="cancel-edit-btn" type="button" class="btn btn-secondary btn-sm hidden">Cancel Edit</button>
+            </div>
+
+            <div class="card-body">
+              <form id="tour-form">
+                <input type="hidden" id="edit-tour-id" value="" />
+
+                <div class="grid-2 form-group">
+                  <div>
+                    <label class="form-label" for="inp-date">Tour Date *</label>
+                    <input id="inp-date" class="form-input" type="date" required />
+                  </div>
+                  <div>
+                    <label class="form-label" for="inp-hq-place">Departure Branch / HQ *</label>
+                    <input id="inp-hq-place" class="form-input" type="text" required placeholder="देवरी" />
+                  </div>
+                </div>
+
+                <!-- Multi-Village Bilingual Picker -->
+                <div class="inset-group">
+                  <div class="inset-title">
+                    <span>Visited Villages (in order) *</span>
+                  </div>
+
+                  <div id="selected-villages-bar" class="selected-villages-bar"></div>
+
+                  <div class="village-wrap">
+                    <input id="inp-village-search" class="form-input" type="text" autocomplete="off"
+                      placeholder="Search village in English or Hindi (e.g., Itua, Sadrai, Padrai)..." />
+                    <div id="village-dropdown" class="village-dropdown hidden"></div>
+                  </div>
+
+                  <div id="route-preview-bar" class="route-preview-bar hidden"></div>
+                </div>
+
+                <!-- 4 Timings -->
+                <div class="inset-group">
+                  <div class="inset-title"><span>Journey Timings</span></div>
+                  <div class="grid-time">
+                    <div>
+                      <label class="form-label" for="inp-t-dep">Branch Out *</label>
+                      <input id="inp-t-dep" class="form-input" type="time" required />
+                    </div>
+                    <div>
+                      <label class="form-label" for="inp-t-vil-arr">Village Arrival *</label>
+                      <input id="inp-t-vil-arr" class="form-input" type="time" required />
+                    </div>
+                    <div>
+                      <label class="form-label" for="inp-t-vil-dep">Last Village Out *</label>
+                      <input id="inp-t-vil-dep" class="form-input" type="time" required />
+                    </div>
+                    <div>
+                      <label class="form-label" for="inp-t-ret-arr">Branch Return *</label>
+                      <input id="inp-t-ret-arr" class="form-input" type="time" required />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Transport & Distance / Fare -->
+                <div class="inset-group">
+                  <div class="inset-title"><span>Transport &amp; Fare</span></div>
+
+                  <div class="grid-2" style="margin-bottom: 12px;">
+                    <div>
+                      <label class="form-label" for="inp-mode">Transport Mode *</label>
+                      <select id="inp-mode" class="form-select">
+                        <option value="BIKE">BIKE (₹/km)</option>
+                        <option value="CAR">CAR (₹/km)</option>
+                        <option value="BUS">BUS (Direct Ticket ₹)</option>
+                        <option value="AUTO">AUTO (Direct Fare ₹)</option>
+                        <option value="TRAIN">TRAIN (Direct Ticket ₹)</option>
+                        <option value="CAB">CAB (Direct Fare ₹)</option>
+                      </select>
+                    </div>
+                    <div id="vehicle-no-wrap" class="hidden">
+                      <label class="form-label" for="inp-vehicle-no">Auto / Cab No. (Optional)</label>
+                      <input id="inp-vehicle-no" class="form-input" type="text" placeholder="e.g., MP38T1234" />
+                    </div>
+                  </div>
+
+                  <div class="grid-2" style="margin-bottom: 12px;">
+                    <div>
+                      <label id="lbl-km-out" class="form-label" for="inp-km-out">Outbound Distance (km) *</label>
+                      <input id="inp-km-out" class="form-input" type="number" step="0.1" min="0" placeholder="15" />
+                    </div>
+                    <div>
+                      <label id="lbl-km-ret" class="form-label" for="inp-km-ret">Return Distance (km) *</label>
+                      <input id="inp-km-ret" class="form-input" type="number" step="0.1" min="0" placeholder="15" />
+                    </div>
+                  </div>
+
+                  <div id="direct-fare-wrap" class="grid-2 hidden">
+                    <div>
+                      <label class="form-label" for="inp-fare-out">Outbound Ticket Fare (₹) *</label>
+                      <input id="inp-fare-out" class="form-input" type="number" step="1" min="0" placeholder="120" />
+                    </div>
+                    <div>
+                      <label class="form-label" for="inp-fare-ret">Return Ticket Fare (₹) *</label>
+                      <input id="inp-fare-ret" class="form-input" type="number" step="1" min="0" placeholder="120" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Smart Hindi Purpose Builder -->
+                <div class="inset-group">
+                  <div class="inset-title"><span>Smart Hindi Purpose Builder</span></div>
+
+                  <div class="segmented-tabs" id="purpose-cat-tabs">
+                    <button type="button" class="p-tab active" data-pcat="pre">Pre-Sanction</button>
+                    <button type="button" class="p-tab" data-pcat="post">Post-Sanction</button>
+                    <button type="button" class="p-tab" data-pcat="recovery">Recovery</button>
+                    <button type="button" class="p-tab" data-pcat="notice">Notice</button>
+                    <button type="button" class="p-tab" data-pcat="office">Office Work</button>
+                  </div>
+
+                  <div id="purpose-chips-area" class="p-chips-area"></div>
+
+                  <div id="purpose-builder-bar" class="p-builder-bar">
+                    <span style="font-size: 11.5px; color: var(--text-muted);">Tap options above to build Hindi text:</span>
+                    <div style="display: flex; gap: 6px;">
+                      <button type="button" id="btn-purpose-set" class="btn btn-primary btn-xs">Replace</button>
+                      <button type="button" id="btn-purpose-append" class="btn btn-soft btn-xs">+ Add</button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="form-label" for="inp-purpose">Final Hindi Purpose (Editable) *</label>
+                    <textarea id="inp-purpose" class="form-textarea" required placeholder="Select chips above or type in Hindi..."></textarea>
+                  </div>
+                </div>
+
+                <!-- Live Calculation Bar -->
+                <div class="calc-card">
+                  <div class="calc-top">
+                    <span style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #BFDBFE;">Live Bill Preview</span>
+                    <span id="calc-duration-badge" style="font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.18);">Duration: 0h 0m</span>
+                  </div>
+                  <div class="calc-grid">
+                    <div class="calc-cell">
+                      <div class="calc-cell-lbl">Outbound</div>
+                      <div id="calc-fare-out" class="calc-cell-val">₹0</div>
+                    </div>
+                    <div class="calc-cell">
+                      <div class="calc-cell-lbl">Return</div>
+                      <div id="calc-fare-ret" class="calc-cell-val">₹0</div>
+                    </div>
+                    <div class="calc-cell">
+                      <div class="calc-cell-lbl">DA (भत्ता)</div>
+                      <div id="calc-da" class="calc-cell-val" style="color: #FCD34D;">₹0</div>
+                    </div>
+                  </div>
+                  <div class="calc-bottom">
+                    <span id="calc-rule-hint" style="font-size: 11px; color: #BFDBFE;">≤4h: ₹0 • &gt;4h: ₹900 • &gt;8h: ₹1800</span>
+                    <div>
+                      <span style="font-size: 12px; color: #BFDBFE; margin-right: 6px;">Day Total:</span>
+                      <span id="calc-total" style="font-size: 21px; font-weight: 800; color: #6EE7B7;">₹0</span>
+                    </div>
+                  </div>
+                </div>
+
+                <button id="save-tour-btn" type="submit" class="btn btn-primary btn-block">
+                  <span id="save-tour-btn-text">Save Tour to Cloud</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: PDF BILL -->
+        <section id="tab-print" class="hidden">
+          <div class="month-bar no-print">
+            <div>
+              <h2 class="card-title">Official 2-Page TA Bill Preview</h2>
+              <p class="card-sub">Page 1: यात्रा व्यय पत्रक • Page 2: प्रवास पंजी (A4 Landscape)</p>
+            </div>
+            <div class="filter-selects">
+              <select id="print-month-sync"></select>
+              <select id="print-year-sync"></select>
+              <button onclick="printTA()" class="btn btn-primary btn-sm">Print / Save as PDF</button>
+            </div>
+          </div>
+
+          <div id="print-area-wrapper">
+            <div id="print-document" class="official-sheet"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- =====================================================================
+           MODULE 2: CLEAN, SPACIOUS & EXECUTIVE EMI CALCULATOR
+           ===================================================================== -->
+      <div id="module-emi" class="narrow-wrap hidden">
+
+        <!-- Official Header Only When Printing -->
+        <div class="emi-print-only">
+          <h2 style="font-size: 16px; color: #0B1F3A;">मध्य प्रदेश ग्रामीण बैंक — Loan EMI &amp; Repayment Sheet</h2>
+          <p id="emi-print-meta" style="font-size: 11.5px; color: #334155; margin-top: 3px;">Branch: देवरी</p>
+        </div>
+
+        <!-- Optional Customer Bar (Zero Mandatory Hassle) -->
+        <div class="card" style="padding: 14px 16px;">
+          <div class="grid-2" style="gap: 10px;">
+            <div>
+              <label class="form-label">Customer Name (Optional)</label>
+              <input id="emi-cust-name" class="form-input" type="text" placeholder="e.g., रमेश पटेल" oninput="updateEmiPrintMeta()" />
+            </div>
+            <div>
+              <label class="form-label">Scheme / Mobile (Optional)</label>
+              <input id="emi-cust-scheme" class="form-input" type="text" placeholder="e.g., Housing / KCC / 98260XXXXX" oninput="updateEmiPrintMeta()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 1: EMI MATRIX (MONTHLY + 6-MONTHLY) -->
+        <section id="emi-pane-matrix">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Loan &amp; Tenure Setup</h2>
+                <p class="card-sub">Compare Monthly &amp; 6-Monthly EMIs across years</p>
+              </div>
+              <button type="button" class="btn btn-soft btn-xs no-print" onclick="saveEmiPlanToCloud()">☁️ Save Plan</button>
+            </div>
+
+            <div class="card-body">
+              <div class="grid-2-fixed form-group">
                 <div>
-                  <label class="form-label" for="inp-date">Tour Date *</label>
-                  <input id="inp-date" class="form-input" type="date" required />
+                  <label class="form-label">Loan Amount (₹)</label>
+                  <input id="emi-amt" class="form-input" type="number" value="500000" min="1000" step="1000" oninput="recalcEmiAll()" />
                 </div>
                 <div>
-                  <label class="form-label" for="inp-hq-place">Departure Branch / HQ *</label>
-                  <input id="inp-hq-place" class="form-input" type="text" required placeholder="देवरी" />
+                  <label class="form-label">Interest Rate (% p.a.)</label>
+                  <input id="emi-roi" class="form-input" type="number" value="9.5" min="0.1" max="40" step="0.05" oninput="recalcEmiAll()" />
                 </div>
               </div>
 
-              <!-- Multi-Village Bilingual Picker -->
-              <div class="inset-group">
-                <div class="inset-title">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                  <span>Visited Villages (in order) *</span>
+              <div class="grid-2-fixed form-group" style="margin-bottom: 10px;">
+                <div>
+                  <label class="form-label">From Year</label>
+                  <input id="emi-min-yr" class="form-input" type="number" value="2" min="1" max="30" oninput="recalcEmiAll()" />
                 </div>
-
-                <div id="selected-villages-bar" class="selected-villages-bar"></div>
-
-                <div class="village-wrap">
-                  <input id="inp-village-search" class="form-input" type="text" autocomplete="off"
-                    placeholder="Search village in English or Hindi (e.g., Itua, Sadrai, Padrai)..." />
-                  <div id="village-dropdown" class="village-dropdown hidden"></div>
-                </div>
-
-                <div id="route-preview-bar" class="route-preview-bar hidden"></div>
-              </div>
-
-              <!-- 4 Timings -->
-              <div class="inset-group">
-                <div class="inset-title">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                  <span>Journey Timings</span>
-                </div>
-                <div class="grid-time">
-                  <div>
-                    <label class="form-label" for="inp-t-dep">Branch Out *</label>
-                    <input id="inp-t-dep" class="form-input" type="time" required />
-                  </div>
-                  <div>
-                    <label class="form-label" for="inp-t-vil-arr">Village Arrival *</label>
-                    <input id="inp-t-vil-arr" class="form-input" type="time" required />
-                  </div>
-                  <div>
-                    <label class="form-label" for="inp-t-vil-dep">Last Village Out *</label>
-                    <input id="inp-t-vil-dep" class="form-input" type="time" required />
-                  </div>
-                  <div>
-                    <label class="form-label" for="inp-t-ret-arr">Branch Return *</label>
-                    <input id="inp-t-ret-arr" class="form-input" type="time" required />
-                  </div>
+                <div>
+                  <label class="form-label">To Year (Max 30)</label>
+                  <input id="emi-max-yr" class="form-input" type="number" value="8" min="1" max="30" oninput="recalcEmiAll()" />
                 </div>
               </div>
 
-              <!-- Transport & Distance / Fare -->
-              <div class="inset-group">
-                <div class="inset-title">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg>
-                  <span>Transport &amp; Fare</span>
-                </div>
+              <!-- Quick Presets -->
+              <div class="p-chips-area no-print" style="margin-bottom: 0;">
+                <button type="button" class="p-chip" onclick="setEmiRange(2,8)">2–8 Yrs (Default)</button>
+                <button type="button" class="p-chip" onclick="setEmiRange(5,30)">5–30 Yrs (Home Loan)</button>
+                <button type="button" class="p-chip" onclick="setEmiAmt(300000)">₹3L</button>
+                <button type="button" class="p-chip" onclick="setEmiAmt(500000)">₹5L</button>
+                <button type="button" class="p-chip" onclick="setEmiAmt(1000000)">₹10L</button>
+                <button type="button" class="p-chip" onclick="setEmiAmt(2500000)">₹25L</button>
+              </div>
+            </div>
+          </div>
 
-                <div class="grid-2" style="margin-bottom: 12px;">
+          <!-- Clean Comparison Table -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">EMI Comparison Matrix</h3>
+                <p class="card-sub no-print">Tap any row to auto-load into FOIR &amp; Amortisation</p>
+              </div>
+              <button type="button" class="btn btn-outline-navy btn-xs no-print" onclick="printEmi('print-emi-proposal')">🖨️ Print Proposal</button>
+            </div>
+            <div class="card-body" style="padding: 12px;">
+              <div class="emi-table-wrap">
+                <table class="emi-table">
+                  <thead>
+                    <tr>
+                      <th>Years</th>
+                      <th>Monthly EMI</th>
+                      <th>Monthly Int.</th>
+                      <th>6-Monthly EMI</th>
+                      <th>6-M Int.</th>
+                    </tr>
+                  </thead>
+                  <tbody id="emi-matrix-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANE 2: REPAYMENT CAPACITY (FOIR & NTHP) -->
+        <section id="emi-pane-foir" class="hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Repayment &amp; FOIR Calculator</h2>
+                <p class="card-sub">Check customer eligibility &amp; Net Take Home Pay</p>
+              </div>
+              <button type="button" class="btn btn-outline-navy btn-xs no-print" onclick="printEmi('print-emi-proposal')">🖨️ Print Sheet</button>
+            </div>
+
+            <div class="card-body">
+              <!-- Step 1: Income -->
+              <div class="inset-group">
+                <div class="inset-title"><span>1. Customer Income</span></div>
+                <div class="grid-2-fixed">
                   <div>
-                    <label class="form-label" for="inp-mode">Transport Mode *</label>
-                    <select id="inp-mode" class="form-select">
-                      <option value="BIKE">BIKE (₹/km)</option>
-                      <option value="CAR">CAR (₹/km)</option>
-                      <option value="BUS">BUS (Direct Ticket ₹)</option>
-                      <option value="AUTO">AUTO (Direct Fare ₹)</option>
-                      <option value="TRAIN">TRAIN (Direct Ticket ₹)</option>
-                      <option value="CAB">CAB (Direct Fare ₹)</option>
+                    <label class="form-label">Income Amount (₹)</label>
+                    <input id="foir-inc-amt" class="form-input" type="number" value="45000" min="0" oninput="calcFOIR()" />
+                  </div>
+                  <div>
+                    <label class="form-label">Frequency</label>
+                    <select id="foir-inc-freq" class="form-select" onchange="calcFOIR()">
+                      <option value="monthly">Monthly</option>
+                      <option value="annual">Annual (Yearly)</option>
                     </select>
                   </div>
-                  <div id="vehicle-no-wrap" class="hidden">
-                    <label class="form-label" for="inp-vehicle-no">Auto / Cab No. (Optional)</label>
-                    <input id="inp-vehicle-no" class="form-input" type="text" placeholder="e.g., MP38T1234" />
-                  </div>
                 </div>
-
-                <div class="grid-2" style="margin-bottom: 12px;">
-                  <div>
-                    <label id="lbl-km-out" class="form-label" for="inp-km-out">Outbound Distance (km) *</label>
-                    <input id="inp-km-out" class="form-input" type="number" step="0.1" min="0" placeholder="15" />
-                  </div>
-                  <div>
-                    <label id="lbl-km-ret" class="form-label" for="inp-km-ret">Return Distance (km) *</label>
-                    <input id="inp-km-ret" class="form-input" type="number" step="0.1" min="0" placeholder="15" />
-                  </div>
-                </div>
-
-                <div id="direct-fare-wrap" class="grid-2 hidden">
-                  <div>
-                    <label class="form-label" for="inp-fare-out">Outbound Ticket Fare (₹) *</label>
-                    <input id="inp-fare-out" class="form-input" type="number" step="1" min="0" placeholder="120" />
-                  </div>
-                  <div>
-                    <label class="form-label" for="inp-fare-ret">Return Ticket Fare (₹) *</label>
-                    <input id="inp-fare-ret" class="form-input" type="number" step="1" min="0" placeholder="120" />
-                  </div>
-                </div>
+                <div id="foir-inc-summary" style="font-size: 12px; font-weight: 700; color: var(--blue-600); margin-top: 8px;"></div>
               </div>
 
-              <!-- Smart Hindi Purpose Builder -->
+              <!-- Step 2: Existing Deductions -->
               <div class="inset-group">
                 <div class="inset-title">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
-                  <span>Smart Hindi Purpose Builder</span>
-                </div>
-
-                <div class="segmented-tabs" id="purpose-cat-tabs">
-                  <button type="button" class="p-tab active" data-pcat="pre">Pre-Sanction</button>
-                  <button type="button" class="p-tab" data-pcat="post">Post-Sanction</button>
-                  <button type="button" class="p-tab" data-pcat="recovery">Recovery</button>
-                  <button type="button" class="p-tab" data-pcat="notice">Notice</button>
-                  <button type="button" class="p-tab" data-pcat="office">Office Work</button>
-                </div>
-
-                <div id="purpose-chips-area" class="p-chips-area"></div>
-
-                <div id="purpose-builder-bar" class="p-builder-bar">
-                  <span style="font-size: 11.5px; color: var(--text-muted);">Tap options above to build Hindi text:</span>
-                  <div style="display: flex; gap: 6px;">
-                    <button type="button" id="btn-purpose-set" class="btn btn-primary btn-xs">Replace</button>
-                    <button type="button" id="btn-purpose-append" class="btn btn-soft btn-xs">+ Add</button>
+                  <span>2. Existing Deductions</span>
+                  <div class="no-print" style="display: flex; gap: 5px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-soft btn-xs" onclick="addFoirDed('monthly')">+ Monthly</button>
+                    <button type="button" class="btn btn-soft btn-xs" onclick="addFoirDed('halfyearly')">+ 6-Monthly</button>
+                    <button type="button" class="btn btn-soft btn-xs" onclick="addFoirDed('ccod')">+ CC / OD</button>
                   </div>
                 </div>
+                <div id="foir-ded-list"></div>
+                <div id="foir-no-ded" style="font-size: 12px; color: var(--text-muted);">No existing loans added. Tap buttons above to add Monthly EMI, 6-Monthly EMI, or CC/OD Limit.</div>
+              </div>
 
-                <div>
-                  <label class="form-label" for="inp-purpose">Final Hindi Purpose (Editable) *</label>
-                  <textarea id="inp-purpose" class="form-textarea" required placeholder="Select chips above or type in Hindi..."></textarea>
+              <!-- Step 3: Proposed Loan EMI -->
+              <div class="inset-group" style="margin-bottom: 16px;">
+                <div class="inset-title"><span>3. Proposed New Loan EMI</span></div>
+                <div class="grid-2" style="gap: 10px;">
+                  <div>
+                    <label class="form-label">EMI Source</label>
+                    <select id="foir-prop-mode" class="form-select" onchange="calcFOIR()">
+                      <option value="auto_m">From Calculator (Monthly)</option>
+                      <option value="auto_h">From Calculator (6-Monthly ÷ 6)</option>
+                      <option value="manual">Enter Manual Monthly EMI</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="form-label">Selected Tenure</label>
+                    <select id="foir-prop-tenure" class="form-select" onchange="syncEmiTenureFromFoir()"></select>
+                  </div>
+                </div>
+                <div style="margin-top: 10px;">
+                  <label class="form-label">Proposed Monthly Burden (₹)</label>
+                  <input id="foir-prop-emi" class="form-input" type="number" value="0" oninput="calcFOIR()" />
                 </div>
               </div>
 
-              <!-- Live Calculation Bar -->
-              <div class="calc-card">
-                <div class="calc-top">
-                  <span style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #BFDBFE;">Live Bill Preview</span>
-                  <span id="calc-duration-badge" style="font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.18);">Duration: 0h 0m</span>
+              <!-- Executive FOIR & NTHP Result Card -->
+              <div class="calc-card" style="margin-bottom: 0;">
+                <div class="calc-top" style="margin-bottom: 4px; border-bottom: none; padding-bottom: 0;">
+                  <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: #BFDBFE;">FOIR &amp; Net Take Home Pay</span>
+                  <span id="foir-badge" style="font-size: 12.5px; font-weight: 800; padding: 3px 11px; border-radius: 999px; background: #059669; color: #FFFFFF;">0% FOIR</span>
                 </div>
+
+                <div class="foir-meter-wrap">
+                  <div id="foir-meter-bar" class="foir-meter-fill"></div>
+                </div>
+
                 <div class="calc-grid">
                   <div class="calc-cell">
-                    <div class="calc-cell-lbl">Outbound</div>
-                    <div id="calc-fare-out" class="calc-cell-val">₹0</div>
+                    <div class="calc-cell-lbl">Total Deductions</div>
+                    <div id="foir-res-ded" class="calc-cell-val">₹0</div>
                   </div>
                   <div class="calc-cell">
-                    <div class="calc-cell-lbl">Return</div>
-                    <div id="calc-fare-ret" class="calc-cell-val">₹0</div>
+                    <div class="calc-cell-lbl">NTHP (Monthly)</div>
+                    <div id="foir-res-nthp-m" class="calc-cell-val" style="color: #6EE7B7;">₹0</div>
                   </div>
                   <div class="calc-cell">
-                    <div class="calc-cell-lbl">DA (भत्ता)</div>
-                    <div id="calc-da" class="calc-cell-val" style="color: #FCD34D;">₹0</div>
+                    <div class="calc-cell-lbl">NTHP (Annual)</div>
+                    <div id="foir-res-nthp-y" class="calc-cell-val">₹0</div>
                   </div>
                 </div>
+
                 <div class="calc-bottom">
-                  <span id="calc-rule-hint" style="font-size: 11px; color: #BFDBFE;">≤4h: ₹0 • &gt;4h: ₹900 • &gt;8h: ₹1800</span>
+                  <span id="foir-max-elig" style="font-size: 11.5px; color: #FCD34D; font-weight: 600;">Max Eligible EMI (50% FOIR): ₹0/mo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANE 3: AMORTISATION SCHEDULE -->
+        <section id="emi-pane-amort" class="hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Amortisation Schedule</h2>
+                <p class="card-sub">Principal &amp; interest breakup</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-xs no-print" onclick="printEmi('print-emi-amort')">🖨️ Print Schedule</button>
+            </div>
+
+            <div class="card-body">
+              <div class="grid-2 no-print" style="margin-bottom: 12px;">
+                <div>
+                  <label class="form-label">Tenure (Years)</label>
+                  <select id="amort-yr" class="form-select" onchange="renderEmiAmort()"></select>
+                </div>
+                <div class="grid-2-fixed">
                   <div>
-                    <span style="font-size: 12px; color: #BFDBFE; margin-right: 6px;">Day Total:</span>
-                    <span id="calc-total" style="font-size: 21px; font-weight: 800; color: #6EE7B7;">₹0</span>
+                    <label class="form-label">Frequency</label>
+                    <select id="amort-freq" class="form-select" onchange="renderEmiAmort()">
+                      <option value="12">Monthly</option>
+                      <option value="2">6-Monthly</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="form-label">View</label>
+                    <select id="amort-view" class="form-select" onchange="renderEmiAmort()">
+                      <option value="yearly">Year-wise</option>
+                      <option value="full">All Inst.</option>
+                    </select>
                   </div>
                 </div>
               </div>
 
-              <button id="save-tour-btn" type="submit" class="btn btn-primary btn-block">
-                <span id="save-tour-btn-text">Save Tour to Cloud</span>
-              </button>
-            </form>
-          </div>
-        </div>
-      </section>
+              <div id="amort-summary-pill" class="info-banner" style="margin-bottom: 12px;"></div>
 
-      <!-- ==================== TAB 3: PDF BILL ==================== -->
-      <section id="tab-print" class="hidden">
-        <div class="month-bar no-print">
-          <div>
-            <h2 class="card-title">Official 2-Page TA Bill Preview</h2>
-            <p class="card-sub">Page 1: यात्रा व्यय पत्रक • Page 2: प्रवास पंजी (A4 Landscape)</p>
+              <div class="emi-table-wrap">
+                <table class="emi-table">
+                  <thead>
+                    <tr>
+                      <th id="amort-col1">Year</th>
+                      <th>Opening</th>
+                      <th>Instalment</th>
+                      <th>Principal</th>
+                      <th>Interest</th>
+                      <th>Closing</th>
+                    </tr>
+                  </thead>
+                  <tbody id="amort-body"></tbody>
+                </table>
+              </div>
+            </div>
           </div>
-          <div class="filter-selects">
-            <select id="print-month-sync"></select>
-            <select id="print-year-sync"></select>
-            <button onclick="window.print()" class="btn btn-primary btn-sm">Print / Save as PDF</button>
+        </section>
+
+        <!-- PANE 4: SAVED CLOUD PLANS -->
+        <section id="emi-pane-saved" class="no-print hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Saved Cloud Plans</h2>
+                <p class="card-sub">Synced across all your devices via Firebase</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-xs" onclick="saveEmiPlanToCloud()">+ Save Current</button>
+            </div>
+            <div class="card-body">
+              <div id="emi-saved-list"></div>
+            </div>
           </div>
-        </div>
+        </section>
+      </div>
 
-        <div id="print-area-wrapper">
-          <div id="print-document" class="official-sheet"></div>
-        </div>
-      </section>
-
-      <!-- ==================== TAB 4: PROFILE & SETTINGS ==================== -->
-      <section id="tab-profile" class="no-print narrow-wrap hidden">
+      <!-- =====================================================================
+           MODULE 3: PROFILE & SETTINGS
+           ===================================================================== -->
+      <section id="module-profile" class="no-print narrow-wrap hidden">
         <div class="card">
           <div class="card-header">
             <div>
@@ -1681,24 +2260,12 @@
             <button id="profile-logout-btn" type="button" class="btn btn-danger-soft btn-block">Sign Out</button>
           </div>
         </div>
-
-        <!-- Compact About Developer & Feedback Row -->
-        <button type="button" class="about-row-btn" onclick="openAboutFromApp()">
-          <div style="display: flex; align-items: center; gap: 11px;">
-            <div style="width: 34px; height: 34px; border-radius: 10px; background: var(--blue-soft); color: var(--blue-600); display: flex; align-items: center; justify-content: center;">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-            </div>
-            <div>
-              <div style="font-size: 13.5px; font-weight: 700; color: var(--navy-900);">About Developer &amp; Send Feedback</div>
-              <div style="font-size: 11.5px; color: var(--text-muted);">MPGB TA Portal v3.5 • Direct Cloud Feedback</div>
-            </div>
-          </div>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
-        </button>
       </section>
 
-      <!-- ==================== TAB 5: ADMIN PANEL (ONLY FOR SG6188) ==================== -->
-      <section id="tab-admin" class="no-print narrow-wrap hidden">
+      <!-- =====================================================================
+           MODULE 4: ADMIN CONTROL CENTER (ONLY FOR SG6188)
+           ===================================================================== -->
+      <section id="module-admin" class="no-print narrow-wrap hidden">
         <div class="card">
           <div class="card-header">
             <div>
@@ -1724,10 +2291,8 @@
               </button>
             </div>
 
-            <!-- Sub-tab 1: Access Requests -->
             <div id="admin-pane-access"></div>
 
-            <!-- Sub-tab 2: Password Resets -->
             <div id="admin-pane-resets" class="hidden">
               <div class="info-banner">
                 To change a user's password, open <strong>Firebase Console → Authentication → Users</strong>, find their <code>empcode@mpgb.in</code> account, and reset/update their password. Then tap <strong>Mark Resolved</strong> below.
@@ -1735,7 +2300,6 @@
               <div id="admin-resets-list"></div>
             </div>
 
-            <!-- Sub-tab 3: Feedback -->
             <div id="admin-pane-feedback" class="hidden"></div>
           </div>
         </div>
@@ -1743,11 +2307,15 @@
 
     </main>
 
-    <!-- FROSTED GLASS MOBILE BOTTOM DOCK -->
-    <nav id="mobile-nav" class="mobile-nav no-print">
-      <button data-tab="dashboard" class="nav-btn-mobile">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
-        <span>Dashboard</span>
+    <!-- CONTEXTUAL MOBILE BOTTOM DOCK FOR TA BILL -->
+    <nav id="mobile-nav-ta" class="mobile-nav no-print hidden">
+      <button onclick="openModule('launcher')" class="nav-btn-mobile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+        <span>Apps</span>
+      </button>
+      <button data-tab="dashboard" class="nav-btn-mobile active">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>TA Home</span>
       </button>
       <button data-tab="add" class="nav-btn-mobile">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
@@ -1757,16 +2325,28 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
         <span>PDF Bill</span>
       </button>
-      <button data-tab="profile" class="nav-btn-mobile">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <span>Profile</span>
+    </nav>
+
+    <!-- CONTEXTUAL MOBILE BOTTOM DOCK FOR EMI CALCULATOR -->
+    <nav id="mobile-nav-emi" class="mobile-nav no-print hidden">
+      <button data-emitab="matrix" class="nav-btn-mobile active">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><path d="M8 10h8"/><path d="M8 14h8"/><path d="M8 18h8"/></svg>
+        <span>EMI Table</span>
       </button>
-      <button id="nav-admin-mobile" data-tab="admin" class="nav-btn-mobile hidden">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <span>Admin</span>
-        <span id="admin-badge-mobile" class="mobile-badge hidden">0</span>
+      <button data-emitab="foir" class="nav-btn-mobile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span>FOIR / NTHP</span>
+      </button>
+      <button data-emitab="amort" class="nav-btn-mobile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+        <span>Schedule</span>
+      </button>
+      <button data-emitab="saved" class="nav-btn-mobile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        <span>Saved (<span id="emi-saved-badge">0</span>)</span>
       </button>
     </nav>
+
   </div>
 
   <!-- ==================== PWA ICON & MANIFEST GENERATOR ==================== -->
@@ -1805,11 +2385,11 @@
         ctx.fillRect(44, 108, 92, 8);
 
         ctx.fillStyle = "#2563EB";
-        ctx.fillRect(56, 124, 68, 30);
+        ctx.fillRect(50, 124, 80, 30);
         ctx.fillStyle = "#FFFFFF";
-        ctx.font = "bold 19px sans-serif";
+        ctx.font = "bold 17px sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("TA", 90, 146);
+        ctx.fillText("MPGB", 90, 145);
 
         const pngUrl = canvas.toDataURL("image/png");
         const appleIcon = document.createElement("link");
@@ -1818,8 +2398,8 @@
         document.head.appendChild(appleIcon);
 
         const manifest = {
-          name: "MPGB TA Bill",
-          short_name: "MPGB TA",
+          name: "MPGB Employee Portal",
+          short_name: "MPGB Portal",
           start_url: ".",
           display: "standalone",
           background_color: "#0B1F3A",
@@ -1837,7 +2417,7 @@
     })();
   </script>
 
-  <!-- ==================== APPLICATION LOGIC (FIREBASE v10.12.2) ==================== -->
+  <!-- ==================== UNIFIED APPLICATION LOGIC (FIREBASE v10.12.2) ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -1893,25 +2473,25 @@
       { en: "Gorakhpur", hi: "गोरखपुर" }, { en: "Hathidol", hi: "हाथीडोल" },
       { en: "Imaliya", hi: "इमलिया" }, { en: "Itua", hi: "इटुआं" },
       { en: "Jam", hi: "जाम" }, { en: "Jamaniya Khurd", hi: "जमुनिया खुर्द" },
-      { en: "Junapani", hi: "जूनापानी" }, { en: "Kalhedi Khurd", hi: "कढ़ेली खुर्द" },
-      { en: "Kaniwada", hi: "कानीवाड़ा" }, { en: "Karhaiya", hi: "करहैया खुर्द" },
+      { en: "Junapani", hi: "जूनापानी" }, { en: "Kalhedi Khurd", hi: "कढ़ेली खुर्द" },
+      { en: "Kaniwada", hi: "कानीवाड़ा" }, { en: "Karhaiya", hi: "करहैया खुर्द" },
       { en: "Karhaiya Kalan", hi: "करहैया कलां" }, { en: "Kasba Deori", hi: "कस्वा देवरी" },
       { en: "Katak", hi: "कटक" }, { en: "Kekda", hi: "केकडा" },
-      { en: "Kekdi", hi: "केकड़ी" }, { en: "Khamariya", hi: "खमरिया" },
+      { en: "Kekdi", hi: "केकड़ी" }, { en: "Khamariya", hi: "खमरिया" },
       { en: "Khaparkheda", hi: "खापरखेडा" }, { en: "Kheruya", hi: "खेरूआ" },
       { en: "Khireti", hi: "खिंरेटी" }, { en: "Koda Jamaniya", hi: "कोडा जमुनिया" },
       { en: "Konda Deori", hi: "कौडादेवरी" }, { en: "Kukra", hi: "कुकरा" },
-      { en: "Kumhadi", hi: "कुम्हड़ी" }, { en: "Mankapur", hi: "मनकापुर" },
+      { en: "Kumhadi", hi: "कुम्हड़ी" }, { en: "Mankapur", hi: "मनकापुर" },
       { en: "Mehgawan", hi: "महगंवा" }, { en: "Mohad Paplai", hi: "मोहड पपलई" },
       { en: "Mothagaon", hi: "मोथागांव" }, { en: "Murpar", hi: "मुरपार" },
-      { en: "Naya Kheda", hi: "नयाखेड़ा" }, { en: "Noorjahanganj", hi: "नूरजहागंज" },
+      { en: "Naya Kheda", hi: "नयाखेड़ा" }, { en: "Noorjahanganj", hi: "नूरजहागंज" },
       { en: "Padrai Kalan", hi: "पडरईकलां" }, { en: "Padrai Khurd", hi: "पडरईखुर्द" },
       { en: "Panjara", hi: "पांजरा" }, { en: "Patai", hi: "पतई" },
       { en: "Pipaliya Kalan", hi: "पिपलियाकला" }, { en: "Pipaliya Khurd", hi: "पिपलिया खुर्द" },
       { en: "Poniya", hi: "पोनिया" }, { en: "Rabara", hi: "रबरा" },
       { en: "Ramkhiriya", hi: "रमखिरिया" }, { en: "Rampura", hi: "रम्पुरा" },
       { en: "Richhawar", hi: "रिछावर" }, { en: "Rodha", hi: "रौढा" },
-      { en: "Sadrai", hi: "सड़रई" }, { en: "Sagar", hi: "सागर" },
+      { en: "Sadrai", hi: "सड़रई" }, { en: "Sagar", hi: "सागर" },
       { en: "Sahajpuri", hi: "सहजपुरी" }, { en: "Saikheda", hi: "सांईखेडा" },
       { en: "Samnapur", hi: "समनापुर" }, { en: "Simariya", hi: "सिमरिया" },
       { en: "Thala", hi: "थाला" }, { en: "Timrawan", hi: "टिमरावन" },
@@ -1948,6 +2528,8 @@
     };
     let tours = [];
     let customVillages = [];
+    let emiPlans = []; // Isolated field in users/{uid}
+
     let selectedVillages = [];
     let currentDropdownMatches = [];
     let activePurposeCat = "pre";
@@ -1955,7 +2537,6 @@
     let selectedFbCat = "Feature Idea";
     let returnKmManuallyEdited = false;
 
-    // Admin Collections State
     let adminAccessRequests = [];
     let adminPasswordResets = [];
     let adminFeedbackList = [];
@@ -1964,7 +2545,64 @@
     let selectedMonth = now.getMonth();
     let selectedYear = now.getFullYear();
 
-    // ==================== 4. UI UTILITIES ====================
+    // ==================== 4. MODULE LAUNCHER & NAVIGATION ====================
+    window.openModule = function(modName) {
+      ["launcher", "ta", "emi", "profile", "admin"].forEach(m => {
+        document.getElementById(`module-${m}`).classList.toggle("hidden", m !== modName);
+      });
+
+      document.getElementById("desktop-nav-ta").classList.toggle("hidden", modName !== "ta");
+      document.getElementById("desktop-nav-emi").classList.toggle("hidden", modName !== "emi");
+      document.getElementById("mobile-nav-ta").classList.toggle("hidden", modName !== "ta");
+      document.getElementById("mobile-nav-emi").classList.toggle("hidden", modName !== "emi");
+      document.getElementById("btn-back-launcher").classList.toggle("hidden", modName === "launcher");
+
+      document.body.classList.toggle("on-launcher", modName === "launcher" || modName === "profile" || modName === "admin");
+
+      const labels = {
+        launcher: "Apps",
+        ta: "TA Bill",
+        emi: "EMI Calc",
+        profile: "Profile",
+        admin: "Admin"
+      };
+      document.getElementById("header-module-pill").textContent = labels[modName] || "Apps";
+
+      if (modName === "ta") switchTab("dashboard");
+      if (modName === "emi") switchEmiTab("matrix");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.switchTab = function(tabName) {
+      ["dashboard", "add", "print"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
+      });
+      document.querySelectorAll("[data-tab]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      if (tabName === "print") renderPrintDocument();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    window.switchEmiTab = function(paneName) {
+      ["matrix", "foir", "amort", "saved"].forEach(p => {
+        document.getElementById(`emi-pane-${p}`).classList.toggle("hidden", p !== paneName);
+      });
+      document.querySelectorAll("[data-emitab]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.emitab === paneName);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    document.querySelectorAll("[data-emitab]").forEach(btn => {
+      btn.addEventListener("click", () => switchEmiTab(btn.dataset.emitab));
+    });
+
+    // ==================== 5. UI UTILITIES ====================
     function showToast(msg, type = "success") {
       const container = document.getElementById("toast-container");
       const el = document.createElement("div");
@@ -2037,7 +2675,7 @@
       return d.toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
     }
 
-    // ==================== 5. FORMAT & CALCULATION HELPERS ====================
+    // ==================== 6. TA BILL CALCULATION HELPERS ====================
     function formatDateDDMMYYYY(iso) {
       if (!iso) return "";
       const [y, m, d] = iso.split("-");
@@ -2093,7 +2731,7 @@
       return [];
     }
 
-    // ==================== 6. AUTHENTICATION, REGISTRATION & APPROVAL GATE ====================
+    // ==================== 7. AUTHENTICATION, REGISTRATION & APPROVAL GATE ====================
     document.getElementById("toggle-pw-btn").addEventListener("click", () => {
       const pw = document.getElementById("login-password");
       pw.type = pw.type === "password" ? "text" : "password";
@@ -2123,18 +2761,14 @@
 
       currentUser = user;
       isAdmin = (user.email || "").toLowerCase() === ADMIN_EMAIL;
-
-      // Toggle Admin Tab Visibility
-      document.getElementById("nav-admin-desktop").classList.toggle("hidden", !isAdmin);
-      document.getElementById("nav-admin-mobile").classList.toggle("hidden", !isAdmin);
-      document.getElementById("mobile-nav").classList.toggle("admin-grid", isAdmin);
+      document.getElementById("tile-admin").classList.toggle("hidden", !isAdmin);
 
       if (isAdmin) {
         showScreen("app-shell");
+        openModule("launcher");
         startRealtimeSync(user);
         startAdminListeners();
       } else {
-        // Real-time Approval Gate check on access_requests/{uid}
         const reqRef = doc(db, "access_requests", user.uid);
         gateUnsub = onSnapshot(reqRef, (snap) => {
           if (snap.exists()) {
@@ -2166,18 +2800,18 @@
               return;
             }
           }
-          // Approved OR no access_requests doc (manually added in Firebase Console)
           showScreen("app-shell");
+          openModule("launcher");
           if (!userDocUnsub) startRealtimeSync(user);
         }, (err) => {
           console.error("Gate check error:", err);
           showScreen("app-shell");
+          openModule("launcher");
           if (!userDocUnsub) startRealtimeSync(user);
         });
       }
     });
 
-    // Login Submit
     document.getElementById("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const errBox = document.getElementById("login-error-box");
@@ -2208,7 +2842,6 @@
       }
     });
 
-    // Direct Firebase Registration (Request Access)
     document.getElementById("register-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const errBox = document.getElementById("reg-error-box");
@@ -2230,14 +2863,8 @@
         const uid = cred.user.uid;
 
         await setDoc(doc(db, "access_requests", uid), {
-          uid,
-          empCode,
-          email,
-          name,
-          branch,
-          designation,
-          status: "pending",
-          createdAt: serverTimestamp()
+          uid, empCode, email, name, branch, designation,
+          status: "pending", createdAt: serverTimestamp()
         });
 
         await setDoc(doc(db, "users", uid), {
@@ -2247,6 +2874,7 @@
           },
           tours: [],
           customVillages: [],
+          emiPlans: [],
           updatedAt: Date.now()
         }, { merge: true });
 
@@ -2265,7 +2893,6 @@
       }
     });
 
-    // Direct Firebase Forgot Password Request
     document.getElementById("forgot-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("fp-submit-btn");
@@ -2277,24 +2904,19 @@
       btn.textContent = "Submitting...";
       try {
         await addDoc(collection(db, "password_requests"), {
-          empCode,
-          name,
-          note,
-          status: "pending",
-          createdAt: serverTimestamp()
+          empCode, name, note, status: "pending", createdAt: serverTimestamp()
         });
         document.getElementById("forgot-form").reset();
         closeModal("forgot-modal");
         showToast("Request sent to Admin. Once reset, login with your new password.");
       } catch (err) {
-        showToast("Failed to submit request. Check Firestore rules.", "error");
+        showToast("Failed to submit request.", "error");
       } finally {
         btn.disabled = false;
         btn.textContent = "Submit Reset Request to Admin";
       }
     });
 
-    // Direct Firebase Feedback Submission
     document.querySelectorAll("#fb-cat-chips .p-chip").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#fb-cat-chips .p-chip").forEach(b => b.classList.remove("selected"));
@@ -2314,13 +2936,8 @@
       btn.textContent = "Sending...";
       try {
         await addDoc(collection(db, "feedback"), {
-          uid: currentUser.uid,
-          empCode: profile.empCode,
-          name: profile.name,
-          category: selectedFbCat,
-          message,
-          read: false,
-          createdAt: serverTimestamp()
+          uid: currentUser.uid, empCode: profile.empCode, name: profile.name,
+          category: selectedFbCat, message, read: false, createdAt: serverTimestamp()
         });
         document.getElementById("fb-msg").value = "";
         closeModal("about-modal");
@@ -2333,7 +2950,6 @@
       }
     });
 
-    // Change Password (Inside Profile)
     document.getElementById("change-pw-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser) return;
@@ -2378,12 +2994,11 @@
       showToast("Signed out", "info");
     });
 
-    // ==================== 7. ADMIN PANEL REAL-TIME LISTENERS & ACTIONS ====================
+    // ==================== 8. ADMIN PANEL REAL-TIME LISTENERS ====================
     function startAdminListeners() {
       adminUnsubs.forEach(u => u());
       adminUnsubs = [];
 
-      // 1. Access Requests
       adminUnsubs.push(onSnapshot(collection(db, "access_requests"), (snap) => {
         adminAccessRequests = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         const order = { pending: 0, approved: 1, rejected: 2 };
@@ -2391,14 +3006,12 @@
         renderAdminPanel();
       }));
 
-      // 2. Password Resets
       adminUnsubs.push(onSnapshot(collection(db, "password_requests"), (snap) => {
         adminPasswordResets = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         adminPasswordResets.sort((a, b) => (a.status === "pending" ? -1 : 1));
         renderAdminPanel();
       }));
 
-      // 3. Feedback
       adminUnsubs.push(onSnapshot(collection(db, "feedback"), (snap) => {
         adminFeedbackList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         adminFeedbackList.sort((a, b) => (a.read ? 1 : -1));
@@ -2419,13 +3032,11 @@
       const pFb = adminFeedbackList.filter(f => !f.read).length;
       const totalBadge = pAccess + pResets + pFb;
 
-      updateBadge("admin-badge-desktop", totalBadge);
-      updateBadge("admin-badge-mobile", totalBadge);
+      updateBadge("tile-admin-badge", totalBadge);
       updateBadge("asub-badge-access", pAccess);
       updateBadge("asub-badge-resets", pResets);
       updateBadge("asub-badge-feedback", pFb);
 
-      // Render Access Requests
       const accessEl = document.getElementById("admin-pane-access");
       if (adminAccessRequests.length === 0) {
         accessEl.innerHTML = `<div class="empty-state"><strong>No Access Requests</strong><p>New employee registrations will appear here in real time.</p></div>`;
@@ -2450,7 +3061,6 @@
         }).join("");
       }
 
-      // Render Password Resets
       const resetsEl = document.getElementById("admin-resets-list");
       if (adminPasswordResets.length === 0) {
         resetsEl.innerHTML = `<div class="empty-state"><strong>No Password Reset Requests</strong><p>Employee password reset requests will appear here.</p></div>`;
@@ -2472,7 +3082,6 @@
           </div>`).join("");
       }
 
-      // Render Feedback
       const fbEl = document.getElementById("admin-pane-feedback");
       if (adminFeedbackList.length === 0) {
         fbEl.innerHTML = `<div class="empty-state"><strong>No Feedback Yet</strong><p>Staff feedback and suggestions will appear here.</p></div>`;
@@ -2535,7 +3144,7 @@
       });
     });
 
-    // ==================== 8. USER FIRESTORE REAL-TIME SYNC ====================
+    // ==================== 9. UNIFIED FIRESTORE REAL-TIME SYNC (ISOLATED FIELDS) ====================
     async function saveUserCloudState() {
       if (!currentUser) return;
       setSyncStatus("syncing");
@@ -2544,6 +3153,7 @@
           profile,
           tours,
           customVillages,
+          emiPlans,
           updatedAt: Date.now()
         }, { merge: true });
         setSyncStatus("synced");
@@ -2571,11 +3181,13 @@
           profile = { ...defaultProf, ...(data.profile || {}) };
           tours = Array.isArray(data.tours) ? data.tours : [];
           customVillages = Array.isArray(data.customVillages) ? data.customVillages : [];
+          emiPlans = Array.isArray(data.emiPlans) ? data.emiPlans : [];
         } else {
           profile = { ...defaultProf };
           tours = [];
           customVillages = [];
-          setDoc(userRef, { profile, tours, customVillages, updatedAt: Date.now() }).catch(console.error);
+          emiPlans = [];
+          setDoc(userRef, { profile, tours, customVillages, emiPlans, updatedAt: Date.now() }, { merge: true }).catch(console.error);
         }
 
         tours.sort((a, b) => `${a.date || ""}T${a.depTime || "00:00"}`.localeCompare(`${b.date || ""}T${b.depTime || "00:00"}`));
@@ -2583,6 +3195,7 @@
         renderDashboard();
         renderPrintDocument();
         updateLiveCalc();
+        renderSavedEmiPlans();
         setSyncStatus("synced");
       }, (err) => {
         console.error("Sync error:", err);
@@ -2590,22 +3203,7 @@
       });
     }
 
-    // ==================== 9. NAVIGATION & MONTH FILTERS ====================
-    window.switchTab = function(tabName) {
-      ["dashboard", "add", "print", "profile", "admin"].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
-      });
-      document.querySelectorAll("[data-tab]").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === tabName);
-      });
-      if (tabName === "print") renderPrintDocument();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-
-    document.querySelectorAll("[data-tab]").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
-
+    // ==================== 10. MONTH FILTERS & VILLAGE PICKER ====================
     function initMonthYearSelectors() {
       const mOptions = ENG_MONTHS.map((em, i) => `<option value="${i}">${em} (${HINDI_MONTHS[i]})</option>`).join("");
       const yOptions = [2024, 2025, 2026, 2027, 2028, 2029, 2030].map(y => `<option value="${y}">${y}</option>`).join("");
@@ -2638,7 +3236,6 @@
       return tours.filter(t => (t.date || "").startsWith(prefix));
     }
 
-    // ==================== 10. FOOLPROOF 77 BILINGUAL VILLAGE PICKER ====================
     const vSearchInp = document.getElementById("inp-village-search");
     const vDropdown = document.getElementById("village-dropdown");
     const vChipsBar = document.getElementById("selected-villages-bar");
@@ -2820,7 +3417,7 @@
       inpPurpose.value = existing ? `${existing}, ${s}` : s;
     });
 
-    // ==================== 12. TRANSPORT MODE & LIVE CALCULATION ====================
+    // ==================== 12. TA TRANSPORT MODE & FORM ====================
     const inpDate = document.getElementById("inp-date");
     const inpHqPlace = document.getElementById("inp-hq-place");
     const inpTDep = document.getElementById("inp-t-dep");
@@ -2993,7 +3590,7 @@
       showToast("Tour deleted", "info");
     };
 
-    // ==================== 13. RENDER DASHBOARD ====================
+    // ==================== 13. RENDER TA DASHBOARD & PRINT ====================
     function renderDashboard() {
       const list = getFilteredTours();
       let sumKm = 0, sumFare = 0, sumDa = 0, sumTotal = 0;
@@ -3006,6 +3603,7 @@
         sumTotal += m.grandTotal;
       });
 
+      document.getElementById("tile-ta-stat").textContent = `${list.length} tour${list.length === 1 ? '' : 's'} (₹${sumTotal.toLocaleString("en-IN")})`;
       document.getElementById("hero-month-pill").textContent = `${HINDI_MONTHS[selectedMonth]} ${selectedYear}`;
       document.getElementById("hero-total-amount").textContent = `₹ ${sumTotal.toLocaleString("en-IN")}`;
       document.getElementById("kpi-tours").textContent = list.length;
@@ -3069,7 +3667,6 @@
       }
     }
 
-    // ==================== 14. RENDER EXACT 2-PAGE OFFICIAL HINDI PDF ====================
     function renderPrintDocument() {
       const list = getFilteredTours();
       const hindiMonth = HINDI_MONTHS[selectedMonth];
@@ -3229,9 +3826,362 @@
       `;
     }
 
+    window.printTA = function() {
+      document.body.classList.remove("print-emi-proposal", "print-emi-amort");
+      document.body.classList.add("print-ta");
+      window.print();
+    };
+
+    // ==================== 14. CLEAN & SPACIOUS EMI CALCULATOR ENGINE ====================
+    let emiSelectedTenure = 5;
+    let foirDeductions = [
+      { id: 1, type: "monthly", label: "Bike Loan EMI", amount: 2200, roi: 0 }
+    ];
+
+    const fmtINR = (n) => "₹" + Math.round(n || 0).toLocaleString("en-IN");
+
+    function computeLoanSchedule(P, annualRate, years, freq) {
+      const n = years * freq;
+      const r = (annualRate / 100) / freq;
+      if (P <= 0 || n <= 0) return { emi: 0, totalInt: 0, totalPay: 0 };
+      if (r === 0) {
+        const emi = P / n;
+        return { emi, totalInt: 0, totalPay: P };
+      }
+      const pow = Math.pow(1 + r, n);
+      const emi = (P * r * pow) / (pow - 1);
+      const totalPay = emi * n;
+      return { emi, totalInt: totalPay - P, totalPay };
+    }
+
+    window.setEmiRange = (min, max) => {
+      document.getElementById("emi-min-yr").value = min;
+      document.getElementById("emi-max-yr").value = max;
+      recalcEmiAll();
+    };
+
+    window.setEmiAmt = (amt) => {
+      document.getElementById("emi-amt").value = amt;
+      recalcEmiAll();
+    };
+
+    window.updateEmiPrintMeta = () => {
+      const c = document.getElementById("emi-cust-name").value.trim() || "Walk-in Customer";
+      const s = document.getElementById("emi-cust-scheme").value.trim() || "Term Loan";
+      const d = new Date().toLocaleDateString("en-IN");
+      document.getElementById("emi-print-meta").textContent = `Customer: ${c} | Scheme/Ref: ${s} | Branch: ${profile.branch} | Date: ${d}`;
+    };
+
+    window.recalcEmiAll = () => {
+      const P = parseFloat(document.getElementById("emi-amt").value) || 0;
+      const roi = parseFloat(document.getElementById("emi-roi").value) || 0;
+      let minY = Math.max(1, parseInt(document.getElementById("emi-min-yr").value, 10) || 2);
+      let maxY = Math.min(30, Math.max(minY, parseInt(document.getElementById("emi-max-yr").value, 10) || 8));
+
+      if (emiSelectedTenure < minY || emiSelectedTenure > maxY) emiSelectedTenure = minY;
+
+      const tbody = document.getElementById("emi-matrix-body");
+      const amortSel = document.getElementById("amort-yr");
+      const propSel = document.getElementById("foir-prop-tenure");
+
+      tbody.innerHTML = "";
+      amortSel.innerHTML = "";
+      propSel.innerHTML = "";
+
+      for (let y = minY; y <= maxY; y++) {
+        const m = computeLoanSchedule(P, roi, y, 12);
+        const h = computeLoanSchedule(P, roi, y, 2);
+
+        const tr = document.createElement("tr");
+        if (y === emiSelectedTenure) tr.classList.add("selected-row");
+        tr.onclick = () => { emiSelectedTenure = y; recalcEmiAll(); };
+        tr.innerHTML = `
+          <td>${y} Yr${y > 1 ? "s" : ""}</td>
+          <td><strong>${fmtINR(m.emi)}</strong><span class="emi-sub">${y * 12} EMIs</span></td>
+          <td>${fmtINR(m.totalInt)}</td>
+          <td><strong>${fmtINR(h.emi)}</strong><span class="emi-sub">${y * 2} Inst.</span></td>
+          <td>${fmtINR(h.totalInt)}</td>
+        `;
+        tbody.appendChild(tr);
+
+        amortSel.innerHTML += `<option value="${y}" ${y === emiSelectedTenure ? "selected" : ""}>${y} Years</option>`;
+        propSel.innerHTML += `<option value="${y}" ${y === emiSelectedTenure ? "selected" : ""}>${y} Years (${fmtINR(m.emi)}/mo)</option>`;
+      }
+
+      renderEmiAmort();
+      calcFOIR();
+    };
+
+    window.syncEmiTenureFromFoir = () => {
+      emiSelectedTenure = parseInt(document.getElementById("foir-prop-tenure").value, 10) || emiSelectedTenure;
+      recalcEmiAll();
+    };
+
+    window.renderEmiAmort = () => {
+      const P = parseFloat(document.getElementById("emi-amt").value) || 0;
+      const roi = parseFloat(document.getElementById("emi-roi").value) || 0;
+      const years = parseInt(document.getElementById("amort-yr").value, 10) || emiSelectedTenure;
+      const freq = parseInt(document.getElementById("amort-freq").value, 10) || 12;
+      const view = document.getElementById("amort-view").value;
+
+      const { emi, totalInt, totalPay } = computeLoanSchedule(P, roi, years, freq);
+      document.getElementById("amort-summary-pill").textContent =
+        `${freq === 12 ? "Monthly" : "6-Monthly"} EMI: ${fmtINR(emi)}  •  Total Interest: ${fmtINR(totalInt)}  •  Total Payable: ${fmtINR(totalPay)}`;
+
+      const tbody = document.getElementById("amort-body");
+      tbody.innerHTML = "";
+      document.getElementById("amort-col1").textContent = view === "yearly" ? "Year" : "Inst #";
+
+      let bal = P;
+      const r = (roi / 100) / freq;
+      const totalN = years * freq;
+
+      if (view === "full") {
+        for (let i = 1; i <= totalN; i++) {
+          const interest = bal * r;
+          const principal = Math.min(bal, emi - interest);
+          const close = Math.max(0, bal - principal);
+          tbody.innerHTML += `<tr>
+            <td>#${i}</td><td>${fmtINR(bal)}</td><td>${fmtINR(emi)}</td>
+            <td>${fmtINR(principal)}</td><td>${fmtINR(interest)}</td><td>${fmtINR(close)}</td>
+          </tr>`;
+          bal = close;
+        }
+      } else {
+        for (let y = 1; y <= years; y++) {
+          const openYr = bal;
+          let yrInst = 0, yrPrin = 0, yrInt = 0;
+          for (let k = 0; k < freq; k++) {
+            const interest = bal * r;
+            const principal = Math.min(bal, emi - interest);
+            bal = Math.max(0, bal - principal);
+            yrInst += emi; yrPrin += principal; yrInt += interest;
+          }
+          tbody.innerHTML += `<tr>
+            <td>Year ${y}</td><td>${fmtINR(openYr)}</td><td>${fmtINR(yrInst)}</td>
+            <td>${fmtINR(yrPrin)}</td><td>${fmtINR(yrInt)}</td><td>${fmtINR(bal)}</td>
+          </tr>`;
+        }
+      }
+    };
+
+    window.addFoirDed = (type) => {
+      const defaults = {
+        monthly: { label: "Existing Loan EMI", amount: 0, roi: 0 },
+        halfyearly: { label: "6-Monthly Loan EMI", amount: 0, roi: 0 },
+        ccod: { label: "CC / OD Limit", amount: 100000, roi: 10.5 }
+      };
+      foirDeductions.push({ id: Date.now(), type, ...defaults[type] });
+      renderFoirDeductions();
+      calcFOIR();
+    };
+
+    window.removeFoirDed = (id) => {
+      foirDeductions = foirDeductions.filter(d => d.id !== id);
+      renderFoirDeductions();
+      calcFOIR();
+    };
+
+    window.updateFoirDed = (id, field, val) => {
+      const item = foirDeductions.find(d => d.id === id);
+      if (item) {
+        item[field] = field === "label" ? val : (parseFloat(val) || 0);
+        calcFOIR();
+      }
+    };
+
+    function renderFoirDeductions() {
+      const box = document.getElementById("foir-ded-list");
+      document.getElementById("foir-no-ded").style.display = foirDeductions.length ? "none" : "block";
+
+      box.innerHTML = foirDeductions.map(d => {
+        const typeLabel = d.type === "monthly" ? "Monthly EMI" : (d.type === "halfyearly" ? "6-Monthly EMI" : "CC / OD Limit");
+        return `
+          <div class="ded-card">
+            <div class="ded-card-top">
+              <span style="font-size: 11.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">${typeLabel}</span>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span id="ded_burd_${d.id}" class="ded-burden-tag">₹0/mo</span>
+                <button type="button" class="btn btn-danger-soft btn-xs no-print" onclick="removeFoirDed(${d.id})">✕</button>
+              </div>
+            </div>
+            <div class="grid-2" style="gap: 8px;">
+              <div>
+                <label class="form-label">Loan / Limit Name</label>
+                <input class="form-input" type="text" value="${d.label}" oninput="updateFoirDed(${d.id},'label',this.value)" />
+              </div>
+              <div class="${d.type === 'ccod' ? 'grid-2-fixed' : ''}" style="gap: 8px;">
+                <div>
+                  <label class="form-label">${d.type === 'ccod' ? 'Limit (₹)' : 'Instalment (₹)'}</label>
+                  <input class="form-input" type="number" value="${d.amount}" oninput="updateFoirDed(${d.id},'amount',this.value)" />
+                </div>
+                ${d.type === "ccod" ? `
+                  <div>
+                    <label class="form-label">ROI (%)</label>
+                    <input class="form-input" type="number" step="0.1" value="${d.roi}" oninput="updateFoirDed(${d.id},'roi',this.value)" />
+                  </div>` : ""}
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    window.calcFOIR = () => {
+      const incRaw = parseFloat(document.getElementById("foir-inc-amt").value) || 0;
+      const incFreq = document.getElementById("foir-inc-freq").value;
+      const monthlyInc = incFreq === "monthly" ? incRaw : (incRaw / 12);
+      const annualInc = incFreq === "annual" ? incRaw : (incRaw * 12);
+
+      document.getElementById("foir-inc-summary").textContent =
+        `Normalized Income: ${fmtINR(monthlyInc)} / month  •  ${fmtINR(annualInc)} / year`;
+
+      let existingMonthly = 0;
+      foirDeductions.forEach(d => {
+        let m = 0;
+        if (d.type === "monthly") m = d.amount;
+        else if (d.type === "halfyearly") m = d.amount / 6;
+        else if (d.type === "ccod") m = (d.amount * (d.roi / 100)) / 12;
+        existingMonthly += m;
+        const badge = document.getElementById("ded_burd_" + d.id);
+        if (badge) badge.textContent = fmtINR(m) + "/mo";
+      });
+
+      const P = parseFloat(document.getElementById("emi-amt").value) || 0;
+      const roi = parseFloat(document.getElementById("emi-roi").value) || 0;
+      const mode = document.getElementById("foir-prop-mode").value;
+      const propInp = document.getElementById("foir-prop-emi");
+
+      let propMonthly = 0;
+      if (mode === "auto_m") {
+        propMonthly = computeLoanSchedule(P, roi, emiSelectedTenure, 12).emi;
+        propInp.value = Math.round(propMonthly);
+        propInp.disabled = true;
+      } else if (mode === "auto_h") {
+        propMonthly = computeLoanSchedule(P, roi, emiSelectedTenure, 2).emi / 6;
+        propInp.value = Math.round(propMonthly);
+        propInp.disabled = true;
+      } else {
+        propInp.disabled = false;
+        propMonthly = parseFloat(propInp.value) || 0;
+      }
+
+      const totalDed = existingMonthly + propMonthly;
+      const nthpM = Math.max(0, monthlyInc - totalDed);
+      const foir = monthlyInc > 0 ? (totalDed / monthlyInc) * 100 : 0;
+
+      document.getElementById("foir-res-ded").textContent = fmtINR(totalDed);
+      document.getElementById("foir-res-nthp-m").textContent = fmtINR(nthpM);
+      document.getElementById("foir-res-nthp-y").textContent = fmtINR(nthpM * 12);
+
+      const badge = document.getElementById("foir-badge");
+      const bar = document.getElementById("foir-meter-bar");
+      badge.textContent = foir.toFixed(1) + "% FOIR";
+      bar.style.width = Math.min(100, foir) + "%";
+
+      if (foir <= 50) {
+        badge.style.background = "#059669"; bar.style.background = "#34D399";
+      } else if (foir <= 65) {
+        badge.style.background = "#D97706"; bar.style.background = "#FBBF24";
+      } else {
+        badge.style.background = "#DC2626"; bar.style.background = "#F87171";
+      }
+
+      const max50 = Math.max(0, (monthlyInc * 0.50) - existingMonthly);
+      const max60 = Math.max(0, (monthlyInc * 0.60) - existingMonthly);
+      document.getElementById("foir-max-elig").textContent =
+        `Max Permissible New EMI: ${fmtINR(max50)}/mo (50% FOIR)  •  ${fmtINR(max60)}/mo (60% FOIR)`;
+    };
+
+    window.saveEmiPlanToCloud = async () => {
+      if (!currentUser) return showToast("Please sign in first", "error");
+      const plan = {
+        id: Date.now(),
+        date: new Date().toLocaleDateString("en-IN"),
+        custName: document.getElementById("emi-cust-name").value.trim() || "Walk-in Customer",
+        custScheme: document.getElementById("emi-cust-scheme").value.trim() || "Term Loan",
+        loanAmt: document.getElementById("emi-amt").value,
+        roi: document.getElementById("emi-roi").value,
+        minYr: document.getElementById("emi-min-yr").value,
+        maxYr: document.getElementById("emi-max-yr").value,
+        selectedTenure: emiSelectedTenure,
+        incAmt: document.getElementById("foir-inc-amt").value,
+        incFreq: document.getElementById("foir-inc-freq").value,
+        deductions: foirDeductions
+      };
+      emiPlans = [plan, ...emiPlans];
+      await saveUserCloudState();
+      showToast(`Saved "${plan.custName}" to Cloud!`);
+    };
+
+    window.loadEmiPlan = (id) => {
+      const p = emiPlans.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("emi-cust-name").value = p.custName || "";
+      document.getElementById("emi-cust-scheme").value = p.custScheme || "";
+      document.getElementById("emi-amt").value = p.loanAmt;
+      document.getElementById("emi-roi").value = p.roi;
+      document.getElementById("emi-min-yr").value = p.minYr;
+      document.getElementById("emi-max-yr").value = p.maxYr;
+      emiSelectedTenure = p.selectedTenure;
+      document.getElementById("foir-inc-amt").value = p.incAmt;
+      document.getElementById("foir-inc-freq").value = p.incFreq;
+      foirDeductions = Array.isArray(p.deductions) ? p.deductions : [];
+
+      renderFoirDeductions();
+      recalcEmiAll();
+      updateEmiPrintMeta();
+      switchEmiTab("matrix");
+      showToast(`Loaded "${p.custName}"`, "info");
+    };
+
+    window.deleteEmiPlan = async (id) => {
+      const ok = await showConfirm("Delete Plan", "Remove this saved EMI plan from Cloud?");
+      if (!ok) return;
+      emiPlans = emiPlans.filter(x => x.id !== id);
+      await saveUserCloudState();
+      showToast("Plan deleted", "info");
+    };
+
+    function renderSavedEmiPlans() {
+      document.getElementById("tile-emi-stat").textContent = `${emiPlans.length} saved plan${emiPlans.length === 1 ? "" : "s"}`;
+      document.getElementById("emi-saved-badge").textContent = emiPlans.length;
+
+      const listEl = document.getElementById("emi-saved-list");
+      if (emiPlans.length === 0) {
+        listEl.innerHTML = `<div class="empty-state"><strong>No Saved EMI Plans</strong><p>Calculate an EMI or FOIR sheet and tap "Save Plan" to sync across all devices.</p></div>`;
+        return;
+      }
+
+      listEl.innerHTML = emiPlans.map(p => `
+        <div class="admin-item">
+          <div class="admin-item-head" style="margin-bottom: 4px;">
+            <div>
+              <div style="font-size: 14.5px; font-weight: 800; color: var(--navy-900);">${p.custName} <span style="color: var(--blue-600);">(${p.custScheme})</span></div>
+              <div style="font-size: 12.5px; color: var(--text-secondary); margin-top: 2px;">
+                ${fmtINR(p.loanAmt)} @ ${p.roi}% • ${p.selectedTenure} Yrs • ${p.date}
+              </div>
+            </div>
+          </div>
+          <div class="admin-actions" style="margin-top: 8px; padding-top: 8px;">
+            <button type="button" class="btn btn-primary btn-xs" onclick="loadEmiPlan(${p.id})">Open Plan</button>
+            <button type="button" class="btn btn-danger-soft btn-xs" onclick="deleteEmiPlan(${p.id})">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.printEmi = (modeClass) => {
+      document.body.classList.remove("print-ta", "print-emi-proposal", "print-emi-amort");
+      document.body.classList.add(modeClass);
+      updateEmiPrintMeta();
+      window.print();
+    };
+
     // ==================== 15. PROFILE, CUSTOM VILLAGES & BACKUP ====================
     function applyProfileToUI() {
       document.getElementById("header-emp-info").textContent = `${profile.name} • ${profile.empCode} • ${profile.branch}`;
+      document.getElementById("launcher-user-name").textContent = profile.name;
+      document.getElementById("launcher-user-meta").textContent = `${profile.empCode} • ${profile.designation} • शाखा ${profile.branch}`;
       document.getElementById("prof-uid-badge").textContent = profile.empCode;
       document.getElementById("prof-name").value = profile.name;
       document.getElementById("prof-code").value = profile.empCode;
@@ -3246,6 +4196,7 @@
         inpHqPlace.value = profile.hq || "देवरी";
         renderSelectedVillageChips();
       }
+      updateEmiPrintMeta();
 
       const cvList = document.getElementById("custom-villages-list");
       if (customVillages.length === 0) {
@@ -3294,15 +4245,15 @@
     });
 
     document.getElementById("export-json-btn").addEventListener("click", () => {
-      const payload = { exportedAt: new Date().toISOString(), profile, tours, customVillages };
+      const payload = { exportedAt: new Date().toISOString(), profile, tours, customVillages, emiPlans };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `MPGB_TA_Backup_${profile.empCode}_${new Date().toISOString().split("T")[0]}.json`;
+      a.download = `MPGB_Portal_Backup_${profile.empCode}_${new Date().toISOString().split("T")[0]}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast("JSON backup exported");
+      showToast("Full JSON backup exported");
     });
 
     document.getElementById("import-json-input").addEventListener("change", async (e) => {
@@ -3313,6 +4264,7 @@
         if (data.profile) profile = { ...profile, ...data.profile };
         if (Array.isArray(data.tours)) tours = data.tours;
         if (Array.isArray(data.customVillages)) customVillages = data.customVillages;
+        if (Array.isArray(data.emiPlans)) emiPlans = data.emiPlans;
         await saveUserCloudState();
         showToast("Backup restored & synced to Cloud!");
       } catch (err) {
@@ -3321,13 +4273,14 @@
       e.target.value = "";
     });
 
-    // ==================== 16. INITIALIZE APP ====================
+    // ==================== 16. INITIALIZE UNIFIED APP ====================
     window.addEventListener("DOMContentLoaded", () => {
       initMonthYearSelectors();
       resetTourForm();
-      switchTab("dashboard");
+      renderFoirDeductions();
+      recalcEmiAll();
+      updateEmiPrintMeta();
     });
   </script>
-  <a href="emi-calculator.html" style="position:fixed; bottom:18px; right:16px; z-index:9999; background:#0f4c81; color:#fff; padding:11px 16px; border-radius:30px; text-decoration:none; font-weight:700; font-size:13px; box-shadow:0 4px 12px rgba(0,0,0,0.28); border:2px solid #fff;">🧮 EMI Calc</a>
 </body>
 </html>
